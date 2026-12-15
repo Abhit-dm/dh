@@ -11,6 +11,9 @@ import useDepartmentCursorMotion from '../hooks/useDepartmentCursorMotion.js';
 
 export default function EyeCare() {
   const { doctors } = usePublicDoctors('eye-care');
+  const doctor = doctors.find((item) =>
+    item.name.toLowerCase().includes('haasitha chigurupati'),
+  );
   const cursorMotionHandlers = useDepartmentCursorMotion();
   return (
     <>
@@ -19,18 +22,43 @@ export default function EyeCare() {
           eyebrow="Eye Care"
           title="Eye care for clear, confident vision."
           description="Explore eye-care services described by DH Hospitals."
-          image="/images/vision-screening.webp"
-          imageAlt="Vision screening at DH Hospitals"
+          image="/images/lasik-surgery.webp"
+          imageAlt="Laser eye surgery equipment used for vision care."
         />
+        <section className="section specialist-section">
+          <div className="container specialist-layout">
+            <div>
+              <span className="eyebrow">Eye Care</span>
+              <h2>Led by Dr. Haasitha Chigurupati.</h2>
+            </div>
+            {doctor && (
+              <div className="eye-specialist-profile">
+                <DoctorCard doctor={doctor} />
+                <div className="eye-doctor-bio">
+                  <h3>Biography</h3>
+                  <p>
+                    With over 13 years of clinical and surgical experience, Dr. Haasitha
+                    Chigurupati co-founded DH Hospitals in 2019 alongside her husband,
+                    Dr. Dinesh Davuluru. Before establishing DH Hospitals, she served as a
+                    Consultant Ophthalmologist at Vasan Eye Care (Vijayawada), Giffard Memorial
+                    Hospital (Nuzvid), and Garuda Hospitals.
+                  </p>
+                  <p>
+                    Combining advanced diagnostic technology with a gentle, patient-first
+                    approach, Dr. Haasitha is dedicated to preserving and enhancing vision across
+                    all age groups—offering comprehensive eye care ranging from routine screenings
+                    and pediatric eye check-ups to complex cataract and laser procedures.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
         <section className="section service-detail-intro">
           <div className="container service-detail-layout">
             <div className="service-detail-copy">
-              <span className="eyebrow">Led by <span className="doctor-name-highlight">Dr. Haasitha Chigurupati</span></span>
-              <p>
-                MBBS, MS Ophthalmology<br />
-                Consultant Ophthalmologist &amp; Cataract Surgeon<br />
-                13+ Years of Clinical Experience
-              </p>
+              <span className="eyebrow">Eye Care appointments</span>
+              <h2>Book an eye-care appointment.</h2>
               <Link className="button" to="/appointment?department=Eye%20Care">
                 Book Eye Appointment <span aria-hidden="true">↗</span>
               </Link>
@@ -90,15 +118,6 @@ export default function EyeCare() {
           Our department is equipped with advanced diagnostic equipment, modern operating microscopes,
           and phacoemulsification technology to ensure safe and effective surgical outcomes.
         </p>
-        <section className="section specialist-section">
-          <div className="container specialist-layout">
-            <div>
-              <span className="eyebrow">Eye care specialist</span>
-              <h2>Meet your ophthalmologist.</h2>
-            </div>
-            {doctors[0] && <DoctorCard doctor={doctors[0]} />}
-          </div>
-        </section>
         <section className="section testimonials-section">
           <div className="container">
             <SectionHeading

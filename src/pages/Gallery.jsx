@@ -50,8 +50,8 @@ export default function Gallery() {
           eyebrow="Gallery"
           title="A closer look at DH Hospitals."
           description="Hospital and service photographs from the DH Hospitals website."
-          image="/images/hospital-cover.webp"
-          imageAlt="DH Hospitals"
+          image="/images/about-family-healthcare.jpg"
+          imageAlt="A clinician caring for a family at DH Hospitals."
         />
         <section className="section gallery-section">
           <div className="container">

@@ -1,8 +1,6 @@
 import { Baby, HeartHandshake, Stethoscope } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { childServices } from '../data/hospital.js';
 import { PageIntro, SectionHeading } from '../components/PageIntro.jsx';
-import ServiceCard from '../components/ServiceCard.jsx';
 import DoctorCard from '../components/DoctorCard.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import usePublicDoctors from '../hooks/usePublicDoctors.js';
@@ -23,8 +21,10 @@ const childCareLinks = [
 
 export default function ChildCare() {
   const { doctors } = usePublicDoctors('child-care');
+  const doctor = doctors.find((item) =>
+    item.name.toLowerCase().includes('dinesh davuluru'),
+  );
   const cursorMotionHandlers = useDepartmentCursorMotion();
-  const doctor = doctors[0];
   return (
     <>
       <main className="department-care-page cursor-motion-page" {...cursorMotionHandlers}>
@@ -38,15 +38,41 @@ export default function ChildCare() {
           imageWidth={1400}
           imageHeight={788}
         />
+        <section className="section specialist-section">
+          <div className="container specialist-layout">
+            <div>
+              <span className="eyebrow">Child Care</span>
+              <h2>Led by Dr. Dinesh Davuluru.</h2>
+            </div>
+            {doctor && (
+              <div className="child-specialist-profile">
+                <DoctorCard doctor={doctor} />
+                <div className="child-doctor-bio">
+                  <h3>Biography</h3>
+                  <p>
+                    With over 14 years of clinical experience, Dr. Dinesh Davuluru co-founded DH
+                    Hospitals in 2019 alongside his wife, Dr. Haasitha Chigurupati. He brings
+                    specialized expertise in pediatric, neonatal, and early childhood nutrition
+                    care, and also serves as a Visiting Consultant at Rainbow Children’s Hospital,
+                    Ankura Hospital, etc in Vijayawada.
+                  </p>
+                  <p>
+                    An active member of the Indian Academy of Pediatrics (IAP), Indian Medical
+                    Association (IMA), and Rotary Midtown, as well as a proud JNV alumnus,
+                    Dr. Dinesh blends strong medical credentials with a deep commitment to community
+                    well-being—delivering compassionate, evidence-based care from routine check-ups
+                    and immunizations to complex newborn treatments.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
         <section className="section service-detail-intro">
           <div className="container service-detail-layout">
             <div className="service-detail-copy">
-              <span className="eyebrow">Led by <span className="doctor-name-highlight">Dr. Dinesh Davuluru</span></span>
-              <p>
-                MBBS, DCH, DNB, PGPN (Boston)<br />
-                Consultant Pediatrician &amp; Neonatologist<br />
-                14+ Years of Clinical Experience
-              </p>
+              <span className="eyebrow">Child Care appointments</span>
+              <h2>Book a child-care appointment.</h2>
               <Link className="button" to="/appointment?department=Child%20Care">
                 Book Child Appointment <span aria-hidden="true">↗</span>
               </Link>
@@ -86,24 +112,6 @@ export default function ChildCare() {
             </div>
           </div>
         </section>
-        <section className="section service-related">
-          <div className="container">
-            <SectionHeading
-              eyebrow="Children's care"
-              title="Care for your child."
-              description="Pediatric services listed by DH Hospitals."
-            />
-            <div className="service-grid">
-              {childServices.map((service) => (
-                <ServiceCard
-                  key={service.title}
-                  {...service}
-                  to="/appointment?department=Child%20Care"
-                />
-              ))}
-            </div>
-          </div>
-        </section>
         <section className="section care-options-section">
           <div className="container">
             <SectionHeading
@@ -139,20 +147,6 @@ export default function ChildCare() {
               families can trust our pediatric team to provide expert treatment in a safe, caring,
               and child-friendly environment.
             </p>
-          </div>
-        </section>
-        <section className="section specialist-section">
-          <div className="container specialist-layout">
-            <div>
-              <span className="eyebrow">Expert pediatricians</span>
-              <h2>Guidance from an experienced pediatrician.</h2>
-              <p>
-                DH Hospitals describes its pediatricians as
-                experienced medical professionals dedicated to specialized
-                care for children and their well-being.
-              </p>
-            </div>
-            {doctor && <DoctorCard doctor={doctor} />}
           </div>
         </section>
         <section className="section testimonials-section">

@@ -1,13 +1,14 @@
-import { Link } from 'react-router-dom';
 import { PageIntro, SectionHeading } from '../components/PageIntro.jsx';
 import DoctorCard from '../components/DoctorCard.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import usePublicDoctors from '../hooks/usePublicDoctors.js';
-import AnimatedCareCharacter from '../components/AnimatedCareCharacter.jsx';
 import useDepartmentCursorMotion from '../hooks/useDepartmentCursorMotion.js';
 
 export default function DentalCare() {
   const { doctors } = usePublicDoctors('dental-care');
+  const doctor = doctors.find((item) =>
+    item.name.toLowerCase().includes('sai harshitha sunkavally'),
+  );
   const cursorMotionHandlers = useDepartmentCursorMotion();
   const routineServices = [
     ['Routine Dental Check-ups', '/images/routine-dental-checkup.jpg', 'A dentist examining a patient during a routine check-up'],
@@ -46,23 +47,34 @@ export default function DentalCare() {
           image="/images/general-dentistry.webp"
           imageAlt="General dentistry services"
         />
-        <section className="section dental-intro">
-          <div className="container dental-intro-inner">
+        <section className="section specialist-section">
+          <div className="container specialist-layout">
             <div>
-              <span className="eyebrow">Led by <span className="doctor-name-highlight">Dr. Sai Harshitha Sunkavally</span></span>
-              <p>BDS · Dental Surgeon · 5+ Years of Clinical Experience</p>
-              <div className="dental-intro-mascot">
-                <AnimatedCareCharacter type="tooth" />
-              </div>
+              <span className="eyebrow">Led by Dr. Sai Harshitha Sunkavally</span>
+              <h2>Head of Dental Department</h2>
             </div>
-            <p>
-              Explore the dental services listed on the DH Hospitals website.
-              For information about a service or to make an appointment
-              enquiry, contact the hospital.
-            </p>
-            <Link className="button" to="/appointment?department=Dental%20Care">
-              Book Dental Appointment <span aria-hidden="true">↗</span>
-            </Link>
+            {doctor && (
+              <div className="dental-specialist-profile">
+                <DoctorCard doctor={doctor} />
+                <div className="dental-doctor-bio">
+                  <h3>About Dr. Sai Harshitha Sunkavally</h3>
+                  <p>
+                    Dr. Sai Harshitha Sunkavally leads the Dental Department at DH Hospitals,
+                    overseeing comprehensive oral healthcare for both children and adults. Under
+                    her supervision, a team of experienced dental specialists in Pedodontics
+                    (pediatric dentistry), Orthodontics, Endodontics (root canal treatments),
+                    Periodontics, and Oral &amp; Maxillofacial Surgery—provides complete,
+                    multi-specialty dental care under one roof.
+                  </p>
+                  <p>
+                    Combining modern dental technology with a gentle, patient-friendly approach,
+                    Dr. Sai Harshitha ensures a comfortable, stress-free experience—from routine
+                    pediatric dental check-ups and preventive care to advanced restorative and
+                    corrective treatments.
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </section>
         <section className="section dental-services-section">
@@ -96,15 +108,6 @@ export default function DentalCare() {
               orthodontic treatment, or dental implants, our team is committed to
               providing exceptional care tailored to your individual needs.
             </p>
-          </div>
-        </section>
-        <section className="section specialist-section">
-          <div className="container specialist-layout">
-            <div>
-              <span className="eyebrow">Dental surgeon</span>
-              <h2>Meet your dental care provider.</h2>
-            </div>
-            {doctors[0] && <DoctorCard doctor={doctors[0]} />}
           </div>
         </section>
         <section className="section testimonials-section">

@@ -19,17 +19,22 @@ import Appointment from './pages/Appointment.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 import AdminLogin from './pages/AdminLogin.jsx';
 import DoctorProfile from './pages/DoctorProfile.jsx';
+import Services from './pages/Services.jsx';
 import ServiceDepartment from './pages/ServiceDepartment.jsx';
 
 const pageDetails = {
   '/': {
     title: 'DH Hospitals | Child, Eye & Dental Care',
     description:
-      'DH Hospitals provides family healthcare information and appointment enquiries in Poranki, Vijayawada.',
+      'DH Hospitals provides family healthcare information and appointment enquiries in Penamaluru, Vijayawada - 521139.',
   },
   '/about': {
     title: 'About Us | DH Hospitals',
-    description: 'About DH Hospitals and its departments in Poranki, Vijayawada.',
+    description: 'About DH Hospitals and its departments in Penamaluru, Vijayawada - 521139.',
+  },
+  '/services': {
+    title: 'Our Services | DH Hospitals',
+    description: 'Browse DH Hospitals departments and service information in Penamaluru, Vijayawada - 521139.',
   },
   '/family-healthcare': {
     title: 'Family Health Care | DH Hospitals',
@@ -80,7 +85,7 @@ const pageDetails = {
   },
   '/contact': {
     title: 'Contact Us | DH Hospitals',
-    description: 'Contact DH Hospitals in Poranki, Vijayawada.',
+    description: 'Contact DH Hospitals in Penamaluru, Vijayawada - 521139.',
   },
   '/blog': {
     title: 'Health Guides | DH Hospitals',
@@ -191,9 +196,9 @@ function PageEffects() {
         email: contact.email,
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'DH hospitals Road, Behind Chepalakundi, Penamaluru Center',
-          addressLocality: 'Poranki, Vijayawada',
-          postalCode: '521137',
+          streetAddress: contact.address,
+          addressLocality: 'Vijayawada',
+          postalCode: '521139',
           addressCountry: 'IN',
         },
         sameAs: [
@@ -276,6 +281,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
           <Route path="/family-healthcare" element={<FamilyHealthCare />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/child-care" element={<ChildCare />} />

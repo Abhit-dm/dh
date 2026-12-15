@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 
-export default function Reveal({ children, className = '', delay = 0 }) {
+export default function Reveal({ as = 'div', children, className = '', delay = 0 }) {
   const elementRef = useRef(null);
+  const Element = as;
 
   useEffect(() => {
     const element = elementRef.current;
@@ -24,12 +25,12 @@ export default function Reveal({ children, className = '', delay = 0 }) {
   }, []);
 
   return (
-    <div
+    <Element
       ref={elementRef}
       className={`reveal${className ? ` ${className}` : ''}`}
       style={{ '--reveal-delay': `${delay}ms` }}
     >
       {children}
-    </div>
+    </Element>
   );
 }

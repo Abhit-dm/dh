@@ -1,6 +1,11 @@
 import { ArrowUpRight, UserRound } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { formatDoctorName, getDoctorDepartmentName } from '../data/hospital.js';
+import {
+  formatDoctorName,
+  getDoctorDepartmentName,
+  getDoctorDetailLabel,
+  getDoctorImage,
+} from '../data/hospital.js';
 import { getSpecializationSlug } from '../data/specializations.js';
 import { PageIntro } from '../components/PageIntro.jsx';
 import usePublicDoctors from '../hooks/usePublicDoctors.js';
@@ -34,6 +39,7 @@ export default function DoctorProfile() {
       ? doctor.department?.slug || department
       : department,
   );
+  const image = getDoctorImage(doctor);
 
   return (
     <main>
@@ -41,13 +47,11 @@ export default function DoctorProfile() {
         eyebrow={department}
         title={formatDoctorName(doctor.name)}
         description={doctor.qualifications}
-        image={doctor.imageUrl || undefined}
-        imageAlt={formatDoctorName(doctor.name)}
       />
       <section className="section doctor-profile-section">
         <div className="container doctor-profile-layout">
-          {doctor.imageUrl ? (
-            <img className="doctor-profile-photo" src={doctor.imageUrl} alt={formatDoctorName(doctor.name)} />
+          {image ? (
+            <img className="doctor-profile-photo" src={image} alt={formatDoctorName(doctor.name)} />
           ) : (
                 <div className="doctor-profile-photo doctor-profile-photo-unavailable">
                   <UserRound size={60} strokeWidth={1.25} aria-hidden="true" />
@@ -59,10 +63,15 @@ export default function DoctorProfile() {
             <h2>{formatDoctorName(doctor.name)}</h2>
             <p className="doctor-qualification">{doctor.qualifications}</p>
             <p><strong>Designation:</strong> {doctor.specialty}</p>
-            {doctor.bio && <p>{doctor.bio}</p>}
+            {doctor.bio && (
+              <p><strong>{getDoctorDetailLabel(doctor.bio)}:</strong> {doctor.bio}</p>
+            )}
             <Link
               className="button"
-              to={`/appointment?department=${encodeURIComponent(departmentSlug)}`}
+              to={`/appointment?${new URLSearchParams({
+                department: departmentSlug,
+                doctorId: doctor.id,
+              }).toString()}`}
             >
               Book an appointment <ArrowUpRight size={16} aria-hidden="true" />
             </Link>

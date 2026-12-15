@@ -5,16 +5,19 @@ import { SectionHeading } from './PageIntro.jsx';
 
 export default function SpecializationGrid({
   id = 'specializations',
+  sectionClassName = '',
   eyebrow = 'Our Services',
   title = 'Care for every member of your family.',
   description = 'Explore the departments at DH Hospitals.',
+  items = specializations,
+  ariaLive = false,
 }) {
   return (
-    <section className="section specialization-section" id={id}>
+    <section className={`section specialization-section${sectionClassName ? ` ${sectionClassName}` : ''}`} id={id}>
       <div className="container">
         <SectionHeading eyebrow={eyebrow} title={title} description={description} />
-        <div className="specialization-grid">
-          {specializations.map(({
+        <div className="specialization-grid" aria-live={ariaLive ? 'polite' : undefined}>
+          {items.map(({
             slug,
             name,
             description: summary,
@@ -23,7 +26,11 @@ export default function SpecializationGrid({
             imageAlt,
             to,
           }, index) => (
-            <article className="specialization-card" key={slug}>
+            <article
+              className="specialization-card"
+              key={slug}
+              style={{ animationDelay: `${Math.min(index, 6) * 55}ms` }}
+            >
               <img
                 className="specialization-image"
                 src={image}

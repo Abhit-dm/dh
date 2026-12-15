@@ -1,16 +1,25 @@
 import { ArrowUpRight, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { formatDoctorName, getDoctorDepartmentName } from '../data/hospital.js';
+import {
+  formatDoctorName,
+  getDoctorDepartmentName,
+  getDoctorDetailLabel,
+  getDoctorImage,
+} from '../data/hospital.js';
 import { getSpecializationSlug } from '../data/specializations.js';
 
 export default function DoctorCard({ doctor }) {
-  const image = doctor.imageUrl || doctor.image;
+  const image = getDoctorImage(doctor);
   const departmentName = getDoctorDepartmentName(doctor);
   const departmentSlug = getSpecializationSlug(
     typeof doctor.department === 'object'
       ? doctor.department?.slug || departmentName
       : departmentName,
   );
+  const appointmentParams = new URLSearchParams({ department: departmentSlug });
+  const profileDetail = doctor.experience || doctor.bio;
+  if (doctor.id) appointmentParams.set('doctorId', doctor.id);
+
   return (
     <article className="doctor-card">
       {image ? (
@@ -32,10 +41,10 @@ export default function DoctorCard({ doctor }) {
         </h3>
         <p className="doctor-qualification">{doctor.qualifications}</p>
         <p><strong>Designation:</strong> {doctor.specialty}</p>
-        {(doctor.experience || doctor.bio) && (
-          <p><strong>Experience:</strong> {doctor.experience || doctor.bio}</p>
+        {profileDetail && (
+          <p><strong>{getDoctorDetailLabel(profileDetail)}:</strong> {profileDetail}</p>
         )}
-        <Link className="text-link" to={`/appointment?department=${encodeURIComponent(departmentSlug)}`}>
+        <Link className="text-link" to={`/appointment?${appointmentParams.toString()}`}>
           Book appointment <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
       </div>

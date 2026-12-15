@@ -4,16 +4,11 @@ import {
   ArrowUpRight,
   Baby,
   Eye,
-  HeartHandshake,
-  Siren,
-  ScanLine,
-  ScanEye,
   Stethoscope,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import useHospitalSettings from '../hooks/useHospitalSettings.jsx';
 import {
-  childServices,
   dentalServices,
   eyeServices,
   galleryImages,
@@ -24,83 +19,16 @@ import CallToAction from '../components/CallToAction.jsx';
 import usePublicDoctors from '../hooks/usePublicDoctors.js';
 
 const careHighlights = [
-  {
-    icon: Baby,
-    title: '25-Bedded Family Hospital',
-    description: 'A trusted family hospital providing care for every member of the family.',
-    to: '/child-care',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Established in 2019',
-    to: '/about',
-  },
-  {
-    icon: ScanLine,
-    title: 'Penamaluru, Vijayawada',
-    description: 'Serving families in Penamaluru and the surrounding Vijayawada community.',
-    to: '/contact',
-  },
-  {
-    icon: Stethoscope,
-    title: 'Experienced Medical Specialists',
-    description: 'Pediatric, ophthalmology, and dental specialist-led care.',
-    to: '/doctors',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Dedicated Pediatric, Eye Care & Dental Departments',
-    description: 'Specialized departments for children, vision, and dental health.',
-    to: '/child-care',
-  },
-  {
-    icon: Eye,
-    title: 'Fully Equipped NICU & PICU Facilities',
-    description: 'Neonatal and pediatric critical-care facilities.',
-    to: '/child-care',
-  },
-  {
-    icon: Stethoscope,
-    title: 'Neonatal & Pediatric Critical Care Equipment',
-    description: 'Ventilation, monitoring, warming, CPAP, HFNC, and phototherapy support.',
-    to: '/child-care',
-  },
-  {
-    icon: ScanEye,
-    title: '24/7 Emergency Services',
-    description: 'Round-the-clock emergency healthcare support.',
-    to: '/family-healthcare',
-  },
-  {
-    icon: Siren,
-    title: '24/7 Laboratory Services',
-    description: 'Laboratory services available around the clock.',
-    to: '/family-healthcare',
-  },
-  {
-    icon: HeartHandshake,
-    title: '24/7 Pharmacy',
-    description: 'Pharmacy support available around the clock.',
-    to: '/family-healthcare',
-  },
-  {
-    icon: Stethoscope,
-    title: 'Inpatient Care Facilities',
-    description: 'General wards, sharing rooms, non-AC rooms, and private AC rooms.',
-    to: '/family-healthcare',
-  },
-  {
-    icon: ScanLine,
-    title: 'Affordable & Ethical Healthcare',
-    description: 'Quality healthcare delivered with compassion and transparency.',
-    to: '/contact',
-  },
-  {
-    icon: Stethoscope,
-    title: 'Child-Friendly & Family-Friendly Environment',
-    description: 'A caring, welcoming environment for patients and families.',
-    to: '/about',
-  },
+  'One Stop Solutions',
+  'Nearly 7 Years of Experience',
+  'Serving Families',
+  '25-Bedded Family Hospital',
+  'Dedicated Pediatric, Eye Care & Dental Departments',
+  'Fully Equipped NICU & PICU Facilities',
+  '24/7 Emergency Services',
+  '24/7 Laboratory Services & 24/7 Pharmacy',
+  'Affordable & Ethical Healthcare',
+  'Child-Friendly & Family-Friendly Environment',
 ];
 
 const highlightedDentalServices = [
@@ -179,7 +107,7 @@ export default function Home() {
             <Link className="button button-light" to="/appointment">
               Book Appointment <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            <Link className="button button-outline-light" to="#services">
+            <Link className="button button-outline-light" to="/services">
               Explore Services <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
@@ -187,7 +115,7 @@ export default function Home() {
         <a className="hero-scroll" href="#services">
           <ArrowDown size={16} aria-hidden="true" /> Scroll to explore
         </a>
-        <span className="hero-index">Poranki · Vijayawada</span>
+        <span className="hero-index">Penamaluru, Vijayawada - 521139</span>
       </section>
 
       <section className="home-intro-band" aria-label="Hospital introduction">
@@ -221,20 +149,19 @@ export default function Home() {
               ['02', 'Eye Care', 'Comprehensive examinations and vision care.', '/eye-care', '/images/vision-screening.webp', 'Eye examination at DH Hospitals'],
               ['03', 'Dental Care', 'Preventive, restorative, cosmetic, and implant dental care.', '/dental-care', '/images/general-dentistry.webp', 'Dental consultation at DH Hospitals'],
               ['04', 'Obstetrics & Gynecology', 'Women’s healthcare consultation and specialist services.', '/family-healthcare', '/images/obstetrics-gynecology.jpg', 'Women’s healthcare consultation'],
-              ['05', 'Infertility Services', 'Information about infertility consultation and specialist support.', '/family-healthcare', '/images/infertility-services.jpg', 'Infertility consultation'],
-              ['06', 'General Surgery', 'General surgical consultation and inpatient support.', '/family-healthcare', '/images/general-surgery.jpg', 'General surgical environment'],
-              ['07', 'Pediatric Surgery', 'Surgical consultation and care for children.', '/family-healthcare', '/images/pediatric-surgery.jpg', 'Pediatric surgical consultation'],
-              ['08', 'Pediatric Orthopedics', 'Bone and joint care for children.', '/family-healthcare', '/images/pediatric-orthopedics.jpg', 'Pediatric orthopedic consultation'],
-              ['09', 'Pediatric Neurology', 'Neurological consultation and care for children.', '/family-healthcare', '/images/pediatric-neurology.jpg', 'Pediatric neurological consultation'],
-              ['10', 'ENT (Ear, Nose & Throat)', 'ENT examination and specialist consultation.', '/family-healthcare', '/images/ent-ear-exam.jpg', 'ENT ear examination'],
-              ['11', 'Plastic Surgery', 'Plastic surgery consultation and specialist services.', '/family-healthcare', '/images/plastic-surgery.jpg', 'Plastic surgery consultation'],
-              ['12', 'General Orthopedics', 'Bone, joint, and orthopedic consultation.', '/family-healthcare', '/images/orthopedics.jpg', 'Orthopedic consultation'],
-              ['13', 'Psychiatry', 'Professional mental-health consultation and support.', '/family-healthcare', '/images/psychiatry.jpg', 'Mental wellness consultation'],
-              ['14', 'Psychological Counselling', 'Confidential psychological counselling support.', '/family-healthcare', '/images/psychological-counselling.jpg', 'Psychological counselling consultation'],
-              ['15', 'Emergency Services', 'Round-the-clock emergency medical care.', '/family-healthcare', '/images/emergency-services.jpg', 'Emergency care facility'],
-              ['16', 'Laboratory Services', '24/7 laboratory testing and diagnostic support.', '/family-healthcare', '/images/laboratory-services.jpg', 'Laboratory testing'],
-              ['17', 'Pharmacy', '24/7 pharmacy and medication support.', '/family-healthcare', '/images/pharmacy.jpg', 'Hospital pharmacy'],
-              ['18', 'Inpatient Care', 'Comfortable inpatient accommodation and clinical care.', '/family-healthcare', '/images/inpatient-room-care.jpg', 'A patient receiving care in a hospital room'],
+              ['05', 'General Surgery', 'General surgical consultation and inpatient support.', '/family-healthcare', '/images/general-surgery.jpg', 'General surgical environment'],
+              ['06', 'Pediatric Surgery', 'Surgical consultation and care for children.', '/family-healthcare', '/images/pediatric-surgery.jpg', 'Pediatric surgical consultation'],
+              ['07', 'Pediatric Orthopedics', 'Bone and joint care for children.', '/family-healthcare', '/images/pediatric-orthopedics.jpg', 'Pediatric orthopedic consultation'],
+              ['08', 'Pediatric Neurology', 'Neurological consultation and care for children.', '/family-healthcare', '/images/pediatric-neurology.jpg', 'Pediatric neurological consultation'],
+              ['09', 'ENT (Ear, Nose & Throat)', 'ENT examination and specialist consultation.', '/family-healthcare', '/images/ent-ear-exam.jpg', 'ENT ear examination'],
+              ['10', 'Plastic Surgery', 'Plastic surgery consultation and specialist services.', '/family-healthcare', '/images/plastic-surgery.jpg', 'Plastic surgery consultation'],
+              ['11', 'General Orthopedics', 'Bone, joint, and orthopedic consultation.', '/family-healthcare', '/images/orthopedics.jpg', 'Orthopedic consultation'],
+              ['12', 'Psychiatry', 'Professional mental-health consultation and support.', '/family-healthcare', '/images/psychiatry.jpg', 'Mental wellness consultation'],
+              ['13', 'Psychological Counselling', 'Confidential psychological counselling support.', '/family-healthcare', '/images/psychological-counselling.jpg', 'Psychological counselling consultation'],
+              ['14', 'Emergency Services', 'Round-the-clock emergency medical care.', '/family-healthcare', '/images/emergency-services.jpg', 'Emergency care facility'],
+              ['15', 'Laboratory Services', '24/7 laboratory testing and diagnostic support.', '/family-healthcare', '/images/laboratory-services.jpg', 'Laboratory testing'],
+              ['16', 'Pharmacy', '24/7 pharmacy and medication support.', '/family-healthcare', '/images/pharmacy.jpg', 'Hospital pharmacy'],
+              ['17', 'Inpatient Care', 'Comfortable inpatient accommodation and clinical care.', '/family-healthcare', '/images/inpatient-room-care.jpg', 'A patient receiving care in a hospital room'],
             ].map(([number, title, description, to, image, imageAlt], index) => (
               <Reveal key={title} delay={(index % 6) * 70}>
                 <article className="service-card">
@@ -319,30 +246,14 @@ export default function Home() {
           <div className="why-heading">
             <div>
               <span className="eyebrow">Our approach</span>
-              <h2>Why DH Hospitals?</h2>
+              <h2>Why DH Hospitals</h2>
             </div>
-            <p>
-              Explore the services and information published by DH Hospitals
-              in Poranki, Vijayawada.
-            </p>
           </div>
-          <div className="highlight-grid home-highlight-grid">
-            {careHighlights.map(({ icon: Icon, title, description, to }, index) => (
-              <Reveal key={title} delay={index * 70}>
-                <Link className="highlight-card" to={to}>
-                  <span className="highlight-number">0{index + 1}</span>
-                  <span className="highlight-icon">
-                    <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
-                  </span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <span className="highlight-link">
-                    Learn more <ArrowUpRight size={15} aria-hidden="true" />
-                  </span>
-                </Link>
-              </Reveal>
+          <ul className="home-why-list" aria-label="Why DH Hospitals">
+            {careHighlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

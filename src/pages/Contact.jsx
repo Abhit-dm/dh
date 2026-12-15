@@ -26,7 +26,7 @@ export default function Contact() {
             <SectionHeading
               eyebrow="Get in touch"
               title="DH Hospitals"
-              description="Penamaluru, Vijayawada"
+              description="Penamaluru, Vijayawada - 521139"
             />
             <div className="contact-card-grid">
               <article className="contact-card">
@@ -35,7 +35,7 @@ export default function Contact() {
                 <p>{contact.address}</p>
                 <a
                   className="text-link"
-                  href="https://www.google.com/maps/search/?api=1&query=DH+Hospitals+Poranki+Vijayawada"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -102,12 +102,12 @@ export default function Contact() {
         <section className="map-section">
           <div className="map-copy">
             <span className="eyebrow">Find us</span>
-            <h2>DH Hospitals, Poranki.</h2>
+            <h2>DH Hospitals, Penamaluru.</h2>
             <p>{contact.address}</p>
           </div>
           <iframe
-            title="Map showing DH Hospitals in Poranki, Vijayawada"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3826.0722785568482!2d80.71756657172612!3d16.471877428539717!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a35fb5263217003%3A0xff254bbe05cb8ecc!2sDH%20Hospitals%20Poranki%20Vijayawada!5e0!3m2!1sen!2sin!4v1707906956048!5m2!1sen!2sin"
+            title={`Map showing DH Hospitals at ${contact.address}`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />

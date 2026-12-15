@@ -52,11 +52,12 @@ const appointmentStatusLabels = {
   COMPLETED: 'Completed',
 };
 
-export default function AppointmentForm({ initialDepartment = '' }) {
+export default function AppointmentForm({ initialDepartment = '', initialDoctorId = '' }) {
   const { departments, error: departmentLoadError } = usePublicDepartments();
   const [form, setForm] = useState(() => ({
     ...initialForm,
     department: getSpecializationSlug(initialDepartment),
+    doctorId: initialDoctorId,
   }));
   const { doctors, isLoading: isLoadingDoctors } = usePublicDoctors(form.department);
   const [errors, setErrors] = useState({});

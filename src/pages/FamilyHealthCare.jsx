@@ -4,10 +4,9 @@ import { PageIntro, SectionHeading } from '../components/PageIntro.jsx';
 import useDepartmentCursorMotion from '../hooks/useDepartmentCursorMotion.js';
 
 const specialistServices = [
-  ['Obstetrics & Gynecology', '/images/obstetrics-gynecology.jpg', 'Women’s healthcare consultation'],
-  ['Infertility Services', '/images/infertility-services.jpg', 'Infertility consultation'],
   ['General Surgery', '/images/general-surgery.jpg', 'General surgical environment'],
   ['Pediatric Surgery', '/images/pediatric-surgery.jpg', 'Pediatric surgical consultation'],
+  ['Obstetrics & Gynecology', '/images/obstetrics-gynecology.jpg', 'Women’s healthcare consultation'],
   ['Pediatric Orthopedics', '/images/pediatric-orthopedics.jpg', 'Pediatric orthopedic consultation'],
   ['Pediatric Neurology', '/images/pediatric-neurology.jpg', 'Pediatric neurological consultation'],
   ['ENT (Ear, Nose & Throat)', '/images/ent-ear-exam.jpg', 'ENT ear examination'],
@@ -19,7 +18,7 @@ const specialistServices = [
 
 const accommodationRooms = [
   {
-    name: 'AC Rooms',
+    name: 'Private AC Rooms',
     image: '/images/ac-hospital-room.jpg',
     imageAlt: 'Hospital patient receiving care in a patient room.',
   },
@@ -29,12 +28,12 @@ const accommodationRooms = [
     imageAlt: 'A bright hospital ward with beds and privacy curtains.',
   },
   {
-    name: 'General Rooms',
+    name: 'General Wards',
     image: '/images/general-hospital-room.jpg',
     imageAlt: 'A general hospital room with patient beds and equipment.',
   },
   {
-    name: 'Shared Rooms',
+    name: 'Sharing Rooms',
     image: '/images/shared-hospital-room.jpg',
     imageAlt: 'A shared hospital ward with multiple patient beds.',
   },

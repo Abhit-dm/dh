@@ -10,6 +10,7 @@ export default function Appointment() {
   const [searchParams] = useSearchParams();
   const requestedDepartment = searchParams.get('department');
   const initialDepartment = getSpecializationSlug(requestedDepartment);
+  const initialDoctorId = searchParams.get('doctorId') || '';
 
   return (
     <main>
@@ -42,8 +43,9 @@ export default function Appointment() {
             </Link>
           </div>
           <AppointmentForm
-            key={initialDepartment}
+            key={`${initialDepartment}-${initialDoctorId}`}
             initialDepartment={initialDepartment}
+            initialDoctorId={initialDoctorId}
           />
         </div>
       </section>

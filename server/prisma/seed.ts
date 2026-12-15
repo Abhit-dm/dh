@@ -88,23 +88,26 @@ const departments = [
 const hospitalDoctors = [
   {
     name: 'DR. DINESH DAVULURU',
-    qualifications: 'MBBS, DCH, DNB, PGPN (Boston)',
-    specialty: 'Consultant Pediatrician & Neonatologist',
+    qualifications: 'MBBS, DCH, DNB, PGPN (Boston, USA)',
+    specialty: 'Founder, Consultant Pediatrician & Neonatologist',
     bio: '14+ Years Experience',
+    imageUrl: '/images/dr-dinesh-davuluru.png',
     slug: 'child-care',
   },
   {
     name: 'DR. HAASITHA CHIGURUPATI',
-    qualifications: 'MBBS, MS Ophthalmology',
-    specialty: 'Consultant Ophthalmologist & Cataract Surgeon',
+    qualifications: 'MBBS, MS (Ophthalmology)',
+    specialty: 'Co-Founder & Consultant Ophthalmologist',
     bio: '13+ Years Experience',
+    imageUrl: '/images/dr-haasitha-chigurupati.png',
     slug: 'eye-care',
   },
   {
     name: 'DR. SAI HARSHITHA SUNKAVALLY',
-    qualifications: 'BDS',
-    specialty: 'Dental Surgeon',
-    bio: '5+ Years Experience',
+    qualifications: 'BDS, Dental Surgeon',
+    specialty: 'Head of Dental Department',
+    bio: 'Single Sitting Root Canal Specialist',
+    imageUrl: '/images/dr-sai-harshitha-sunkavally.png',
     slug: 'dental-care',
   },
 ];
@@ -219,8 +222,7 @@ const galleryImages = [
 const websiteSettings = [
   {
     key: 'contact.address',
-    value:
-      'DH Hospitals Road, Behind Chepalakundi, Penamaluru Center, Poranki, Vijayawada - 521137',
+    value: 'Penamaluru, Vijayawada - 521139',
   },
   { key: 'contact.phone', value: '8886234108' },
   { key: 'contact.email', value: 'dhreception1@gmail.com' },
@@ -319,12 +321,14 @@ async function seed() {
         qualifications: doctor.qualifications,
         specialty: doctor.specialty,
         bio: doctor.bio,
+        ...(doctor.imageUrl ? { imageUrl: doctor.imageUrl } : {}),
       },
       create: {
         name: doctor.name,
         qualifications: doctor.qualifications,
         specialty: doctor.specialty,
         bio: doctor.bio,
+        imageUrl: doctor.imageUrl,
         departmentId,
       },
     });

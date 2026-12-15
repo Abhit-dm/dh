@@ -90,7 +90,7 @@ export function HospitalSettingsProvider({ children }) {
     ) ? hoursValue : verifiedContact.hours;
     return {
       contact: {
-        address: settingString(values['contact.address'], verifiedContact.address),
+        address: verifiedContact.address,
         phone: primaryPhone.number,
         phoneLink: primaryPhone.phoneLink,
         phoneNumbers,

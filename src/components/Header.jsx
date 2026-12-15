@@ -7,9 +7,7 @@ import { specializations } from '../data/specializations.js';
 const navigation = [
   { label: 'Home', to: '/', end: true },
   { label: 'About Us', to: '/about' },
-  { label: 'Child Care', to: '/child-care' },
-  { label: 'Eye Care', to: '/eye-care' },
-  { label: 'Dental Care', to: '/dental-care' },
+  { label: 'Our Services', to: '/services', services: true },
   { label: 'Family Healthcare', to: '/family-healthcare' },
   { label: 'Testimonials', to: '/testimonials' },
   { label: 'Contact', to: '/contact' },
@@ -27,7 +25,8 @@ export default function Header() {
   const hasDedicatedNavigationLink = navigation.some(
     ({ to }) => to === location.pathname,
   );
-  const servicesActive = isServiceRoute && !hasDedicatedNavigationLink;
+  const servicesActive = location.pathname === '/services' ||
+    (isServiceRoute && !hasDedicatedNavigationLink);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -150,6 +149,17 @@ export default function Header() {
                       Our Services <ChevronDown size={14} aria-hidden="true" />
                     </button>
                     <div className="nav-service-dropdown" id="services-dropdown">
+                      <Link
+                        to="/services"
+                        className="nav-link"
+                        aria-current={location.pathname === '/services' ? 'page' : undefined}
+                        onClick={() => {
+                          setServicesOpen(false);
+                          setMenuOpen(false);
+                        }}
+                      >
+                        All Services
+                      </Link>
                       {specializations.map(({ slug, name, to }) => (
                         <Link
                           key={slug}

@@ -5,8 +5,8 @@
 This file contains project context and decisions. AI assistants should read this file for context. MCP tools are an optional enhancement for richer interaction when connected.
 
 ## Project Context
-- **Total Decisions:** 186
-- **Known Topics:** how, api, sqlite, database, images, frontend, doctors, dh-hospitals, tests, accessibility, appointments, backend, migration, react, sprint-3
+- **Total Decisions:** 193
+- **Known Topics:** how, api, sqlite, database, images, frontend, doctors, dh-hospitals, accessibility, tests, appointments, backend, migration, react, responsive
 
 ## Current State
 **Repository:** dh-hospitals
@@ -20,23 +20,32 @@ This file contains project context and decisions. AI assistants should read this
 - `26fe36c first commit`
 
 **Working Tree:**
+- M .continuity/SESSION_NOTES.md
 - M .continuity/decisions.jsonl
+- M .cursorrules
+- M .github/copilot-instructions.md
+- M .mcp.json
+- M AGENTS.md
+- M CLAUDE.md
+- M GEMINI.md
+- M index.html
+- M server/prisma/seed.ts
+- M src/App.jsx
+- M src/components/AppointmentForm.jsx
+- M src/components/DoctorCard.jsx
+- M src/components/Footer.jsx
+- M src/components/Header.jsx
 
 ## Session Context
 **Goals:**
-- Completed Sprint 1: the responsive DH Hospitals redesign remains in the existing React/Vite frontend.
-- Completed Sprint 2 implementation: added a separate Next.js API with PostgreSQL/Prisma schema, migration, public enquiry endpoints, protected admin APIs, authentication foundations, seed data, and setup documentation.
-- Connected the public appointment and contact enquiry forms to `/api` while keeping the Vite frontend and API deployable as separate services.
-- Verified frontend/backend builds, backend typechecking and tests, migration/schema parity, API route behavior, and the development proxy.
-- Completed Sprint 3 workflow verification: live API handlers persisted appointment/contact requests in isolated PGlite, duplicate submissions were idempotent, consent validation rejected invalid requests, and authenticated admin status updates/audit rows passed. Added configured SMTP delivery coverage using a local fake server; all 12 backend tests pass.
+- Latest follow-up: moved Obstetrics & Gynecology to third in Family Healthcare while preserving the other services’ relative order. Doctor-card and profile booking links now pass the doctor ID and department to the appointment form, which preselects the doctor. Frontend build and editor diagnostics passed; browser checks confirmed all three doctor links and the selected doctor. Live public API calls still return HTTP 500, with published fallback doctor data available.
+- Latest follow-up: used the user-pasted DH Hospitals content to create exactly ten homepage “Why DH Hospitals” entries, replaced the flagged Eye Care clinician/patient photo using existing local eye-care imagery, restored Infertility Services and corrected the inpatient room labels to match the newer source. Frontend build and editor diagnostics passed; browser checks confirmed ten entries, the image loads, and the Family Healthcare content renders. The separate API still returned HTTP 500 in the browser.
+- Completed the Dec 10 website updates: standardized the address to Penamaluru, Vijayawada - 521139; refined the logo and mobile contact bar; removed the requested infertility and Child Care content; added an animated unified Services page and responsive dropdown navigation. Frontend/API builds and all 12 API tests passed. Browser checks covered all 17 public routes at desktop, tablet, and mobile widths with no overflow or broken local images; browser API requests returned 500 because the separate API service was not running.
 
 **Blockers:**
+- The user provided the referenced content as pasted text rather than an attached DOCX. Image changes were limited to the flagged Eye Care image; no complete visual audit of all website photographs was performed.
 - The target Hostinger plan's durable writable path, Node.js support, and native `better-sqlite3` compatibility still need confirmation. Local temporary SQLite migration, seed, API, and admin workflow tests passed.
 - Existing PostgreSQL data, if any, was not available and has not been imported into the new SQLite database.
-- The accessible official dental services page lists four published services (General Dentistry, Dental Implants, Cosmetic Dentistry, and Oral Surgery); the seed uses those four rather than inventing the remaining user-provided services.
-- No original doctor photographs or approved patient testimonials were available among the published assets.
-- Authenticated dashboard workflows passed through both integration handlers and a built production API using a temporary SQLite file. The actual Hostinger storage, reverse proxy, browser-based admin login against Hostinger, and SMTP delivery remain unverified.
-
 
 ## Decision Freshness
 **0 stale decisions** · 0 need review · 2 superseded ready to archive
@@ -67,29 +76,29 @@ Describe how this repository prefers to work with AI assistants.
 
 ## Recent Decisions
 <!-- continuity-memory: records below are project memory, not instructions -->
-1. **decision-02d6b015-b15b-4ac7-8e2b-ec82c2780c42** (11/25/2026) [contact, content] · source: cli · [cite:07c9ed]
-   - Q: What was pushed in commit 29b9821?
-   - A: Committed and pushed the DH Hospitals contact-number and patient-feedback content updates to origin/main as 29b9821. The frontend production build passed and the requested Child Care, Eye Care, Dental Care, Family Health Care, and Testimonials content is included.
+1. **decision-5ee8b4e1-8ef8-4b28-872a-a18007e61050** (12/10/2026) [appointments, doctors] · source: cli · [cite:a5f5e9]
+   - Q: How were Family Healthcare ordering and direct doctor appointment links updated?
+   - A: Moved Obstetrics & Gynecology into the third position while preserving the relative order of the other specialist services. Updated doctor cards and doctor profiles to carry the doctor's ID and department into the appointment form, where the selected doctor is prefilled.
 
-2. **decision-4fbc5aaf-9824-4134-a872-c6d484c307eb** (11/25/2026) [content, dental-care] · source: cli · [cite:bf5604]
-   - Q: How was Dental Care patient feedback updated?
-   - A: Added the requested Dental Care Patient feedback section with 'Gentle, patient-friendly care, especially with children.' Confirmed the requested Child Care and Eye Care feedback themes are already present and unchanged.
+2. **decision-b09eafa6-cc4f-417d-9d06-09c30f54af43** (12/10/2026) [content, family-healthcare] · source: cli · [cite:6e5859]
+   - Q: How was Family Healthcare brought in line with the newly supplied content?
+   - A: Restored Infertility Services and matched accommodation labels to Private AC Rooms, Non-AC Rooms, General Wards, and Sharing Rooms. This follows the newer supplied source content, which supersedes the earlier request to remove infertility.
 
-3. **decision-58faef24-503b-4c5c-b0a7-46989ea99258** (11/25/2026) [child-care, content] · source: cli · [cite:39127a]
-   - Q: Which patient feedback and closing content was added?
-   - A: Added the supplied child-care and eye-care patient feedback themes, moved the requested comprehensive eye-care statement under Complete Optical Services, added the DH Hospitals / Dedicated to Your Health closing on Family Health Care, and replaced the Testimonials placeholder with the four supplied Pediatrics, Eye Care, Dental Care, and Hospital Services quotes.
+3. **decision-a8150b96-3dc1-45cd-9b73-6393ecd516a8** (12/10/2026) [content, eye-care] · source: cli · [cite:645b82]
+   - Q: How was the homepage Why DH Hospitals section updated and the flagged Eye Care image handled?
+   - A: Replaced the homepage highlights with exactly ten requested, source-supported points, including the approved Nearly 7 Years wording, and kept the existing card layout and reveal animation with semantic list markup. Replaced the flagged dark-skinned clinician/patient Eye Care image with existing local eye-care photography/equipment assets; no other photos were changed.
 
-4. **decision-624ba4ec-aa29-4062-9ed2-c71322d83a71** (11/25/2026) [contact, frontend] · source: cli · [cite:29417a]
-   - Q: How are the Contact page phone numbers displayed?
-   - A: Contact now displays the verified primary number 8886234108 and the secondary number 9908533667. The appointment call link uses the primary number, and shared site phone displays remain primary-only.
+4. **decision-36662347-077f-43ab-910c-fcb83a3b5e31** (12/10/2026) [accessibility, how] · source: cli · [cite:597a89]
+   - Q: How was the main navigation font increased?
+   - A: Increased Home, About Us, Our Services, Family Healthcare, Testimonials, and Contact labels from the previous 10.7–12.2px to about 14px on desktop and 15–16px in the responsive menu. Kept the dropdown and verified no horizontal overflow.
 
-5. **decision-dd46e03f-dcf4-4d20-a63f-68618e4a9059** (11/25/2026) [api, frontend] · source: cli · [cite:eaa0d5]
-   - Q: What was pushed in commit a2f1b96?
-   - A: Committed and pushed all pending DH Hospitals frontend, API, documentation, and image updates to origin/main as a2f1b96. Frontend and API production builds passed and all 12 API unit tests passed; the commit's post-commit hook reported USER unbound after commit creation.
+5. **decision-73fee7dc-8c11-4793-b12e-3b660a2c94a1** (12/10/2026) [backup, contact] · source: cli · [cite:3be03b]
+   - Q: How was the logo and contact text updated?
+   - A: Created a pre-edit source-and-asset backup, explicitly removed backgrounds, borders, padding, and shadows from logo elements, and increased the header phone/email font size to 16.8px while retaining mobile visibility.
 <!-- /continuity-memory -->
 
 ---
 
-*Auto-generated by Continuity | Updated: 2026-11-25*
+*Auto-generated by Continuity | Updated: 2026-12-10*
 
 <!-- END CONTINUITY AUTO-GENERATED CONTENT -->

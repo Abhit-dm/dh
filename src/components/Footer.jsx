@@ -23,7 +23,7 @@ export default function Footer() {
           </Link>
           <p>
             DH Hospitals shares pediatric care, eye care,
-            and dental services in Poranki, Vijayawada.
+            and dental services in Penamaluru, Vijayawada - 521139.
           </p>
           <Link className="footer-social" to="/contact">
             Get in touch <ArrowUpRight size={15} aria-hidden="true" />
