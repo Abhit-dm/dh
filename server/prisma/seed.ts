@@ -115,21 +115,21 @@ const hospitalServices = [
     title: 'Comprehensive Pediatric Care',
     description:
       'Medical care for newborns, infants, and adolescents up to 18 years old.',
-    imageUrl: '/images/child-care-main.png',
+    imageUrl: '/images/child-care-main.webp',
   },
   {
     departmentSlug: 'child-care',
     title: 'Child Health Support',
     description:
       'Care for skin problems, nebulization, and diet feeding counseling.',
-    imageUrl: '/images/child-care-main.png',
+    imageUrl: '/images/child-nutrition-assessment.jpg',
   },
   {
     departmentSlug: 'child-care',
     title: 'Emergency Pediatric Care Support',
     description:
       "Prompt medical care support and guidance for your child's health needs.",
-    imageUrl: '/images/child-care-main.png',
+    imageUrl: '/images/pediatric-emergency-care.jpg',
   },
   {
     departmentSlug: 'eye-care',

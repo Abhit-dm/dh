@@ -17,7 +17,6 @@ import {
   dentalServices,
   eyeServices,
   galleryImages,
-  CHILD_CARE_MAIN_IMAGE,
 } from '../data/hospital.js';
 import DoctorCard from '../components/DoctorCard.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -218,7 +217,7 @@ export default function Home() {
           </div>
           <div className="service-grid home-service-grid">
             {[
-              ['01', 'Child Care', 'Newborn, pediatric, vaccination, and developmental care.', '/child-care', '/images/child-care-main.webp', 'Pediatric consultation at DH Hospitals'],
+              ['01', 'Child Care', 'Newborn, pediatric, vaccination, and developmental care.', '/child-care', '/images/family-healthcare.jpg', 'A male doctor consulting with a parent and child'],
               ['02', 'Eye Care', 'Comprehensive examinations and vision care.', '/eye-care', '/images/vision-screening.webp', 'Eye examination at DH Hospitals'],
               ['03', 'Dental Care', 'Preventive, restorative, cosmetic, and implant dental care.', '/dental-care', '/images/general-dentistry.webp', 'Dental consultation at DH Hospitals'],
               ['04', 'Obstetrics & Gynecology', 'Women’s healthcare consultation and specialist services.', '/family-healthcare', '/images/obstetrics-gynecology.jpg', 'Women’s healthcare consultation'],
@@ -260,8 +259,8 @@ export default function Home() {
         eyebrow="Child Care"
         title="Caring for every stage of childhood."
         description="Pediatric care at DH Hospitals is described for newborns, infants, and adolescents up to 18 years old. Published services include care for skin problems, nebulization, and diet feeding counseling."
-        image={CHILD_CARE_MAIN_IMAGE}
-        imageAlt="Child Care at DH Hospitals – Doctor caring for a young patient."
+        image="/images/newborn-measurement.jpg"
+        imageAlt="A healthcare professional measuring a newborn during a hospital check-up."
         imageClassName="child-care-feature-image"
         imageWidth={1536}
         imageHeight={1024}
@@ -274,8 +273,8 @@ export default function Home() {
         eyebrow="Eye Care"
         title="Care for clearer vision."
         description="DH Hospitals lists vision screening, cataract surgery, and LASIK, and describes glaucoma surgery, optic nerve treatments, laser procedures, and optics and contact lens consultations."
-        image="/images/glaucoma-tonometry.jpg"
-        imageAlt="A clinician measuring a patient’s eye pressure during an eye exam."
+        image="/images/cataract-services.webp"
+        imageAlt="An ophthalmology team performing eye surgery."
         to="/eye-care"
         link="Discover Eye Care"
         icon={Eye}

@@ -113,7 +113,7 @@ export const eyeServices = [
     title: 'Glaucoma Screening & Management',
     description: 'Glaucoma screening and management.',
     image: '/images/glaucoma-tonometry.jpg',
-    imageAlt: 'An eye pressure measurement during glaucoma screening.',
+    imageAlt: 'An Indian patient receiving an eye examination with diagnostic equipment.',
   },
   {
     title: 'Diabetic Retinopathy Screening',
@@ -164,7 +164,7 @@ export const dentalServices = [
     title: 'General Dentistry',
     description:
       'Comprehensive oral exams, cleaning, and preventive care to maintain healthy teeth and gums for the whole family.',
-    image: '/images/dental-checkup.jpg',
+    image: '/images/routine-dental-checkup.jpg',
     imageAlt: 'A dentist examining a patient’s teeth.',
   },
   {

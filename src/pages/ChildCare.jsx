@@ -1,6 +1,6 @@
 import { Baby, HeartHandshake, Stethoscope } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { CHILD_CARE_MAIN_IMAGE, childServices } from '../data/hospital.js';
+import { childServices } from '../data/hospital.js';
 import { PageIntro, SectionHeading } from '../components/PageIntro.jsx';
 import ServiceCard from '../components/ServiceCard.jsx';
 import DoctorCard from '../components/DoctorCard.jsx';
@@ -10,10 +10,10 @@ import useDepartmentCursorMotion from '../hooks/useDepartmentCursorMotion.js';
 
 const childCareLinks = [
   { icon: Baby, title: 'Newborn Care', description: 'Safe, attentive newborn care.', image: '/images/newborn-care.jpg', imageAlt: 'Illustrative photo of a newborn resting in a hospital crib.' },
-  { icon: HeartHandshake, title: 'Child Health Consultations', description: 'Consultations for children’s health needs.', image: CHILD_CARE_MAIN_IMAGE, imageAlt: 'A pediatrician examining a young child during a consultation.' },
+  { icon: HeartHandshake, title: 'Child Health Consultations', description: 'Consultations for children’s health needs.', image: '/images/pediatric-child-exam.jpg', imageAlt: 'A clinician listening to a child’s chest with a stethoscope.' },
   { icon: Stethoscope, title: 'Vaccinations & Immunizations', description: 'Recommended immunization care.', image: '/images/pediatric-vaccination.jpg', imageAlt: 'Illustrative photo of a child receiving a vaccination from a healthcare professional.' },
-  { icon: Baby, title: 'Growth & Development Monitoring', description: 'Monitoring of healthy growth and development.', image: '/images/child-health-support.jpg', imageAlt: 'Child growth assessment' },
-  { icon: HeartHandshake, title: 'Nutritional Counselling', description: 'Guidance for children’s nutrition.', image: '/images/family-healthcare.jpg', imageAlt: 'Pediatric nutrition consultation' },
+  { icon: Baby, title: 'Growth & Development Monitoring', description: 'Monitoring of healthy growth and development.', image: '/images/child-growth-assessment.jpg', imageAlt: 'A young child being weighed during a growth check.' },
+  { icon: HeartHandshake, title: 'Nutritional Counselling', description: 'Guidance for children’s nutrition.', image: '/images/child-nutrition-assessment.jpg', imageAlt: 'A healthcare professional measuring a child’s arm during a nutrition assessment.' },
   { icon: Stethoscope, title: 'Childhood Infection Management', description: 'Assessment and management of childhood infections.', image: '/images/pediatric-infection-care.jpg', imageAlt: 'Illustrative photo of a pediatrician examining a child during a consultation.' },
   { icon: Baby, title: 'Asthma & Allergy Care', description: 'Care for childhood asthma and allergies.', image: '/images/pediatric-asthma-care.jpg', imageAlt: 'Illustrative photo of a child receiving inhalation therapy.' },
   { icon: HeartHandshake, title: 'Adolescent Health Services', description: 'Support for adolescent health concerns.', image: '/images/adolescent-health-consultation.jpg', imageAlt: 'Illustrative photo of a teenager discussing health concerns with a doctor.' },
@@ -32,11 +32,11 @@ export default function ChildCare() {
           eyebrow="Child Care"
           title="Caring for your child’s health."
           description="Explore child care information and services at DH Hospitals."
-          image={CHILD_CARE_MAIN_IMAGE}
-          imageAlt="Child Care at DH Hospitals – Doctor caring for a young patient."
+          image="/images/pediatric-consultation.jpg"
+          imageAlt="A pediatrician examining a young child during a consultation."
           imageClassName="child-care-page-image"
-          imageWidth={1536}
-          imageHeight={1024}
+          imageWidth={1400}
+          imageHeight={788}
         />
         <section className="section service-detail-intro">
           <div className="container service-detail-layout">
@@ -53,8 +53,8 @@ export default function ChildCare() {
             </div>
             <div className="service-detail-image child-care-detail-image">
               <img
-                src="/images/newborn-care.jpg"
-                alt="A newborn receiving care in a hospital nursery."
+                src="/images/child-health-support.jpg"
+                alt="A child having a growth assessment during a pediatric visit."
                 width={1536}
                 height={1024}
                 loading="lazy"
@@ -112,17 +112,23 @@ export default function ChildCare() {
             />
             <div className="care-option-grid">
               {[
-                ['NICU', 'NICU – Neonatal Intensive Care Unit', 'Specialized care and monitoring facilities for newborn babies who require additional medical attention.', '/images/nicu.jpg', 'NICU neonatal intensive care unit'],
-                ['PICU', 'PICU – Pediatric Intensive Care Unit', 'Specialized intensive care facilities for children who require close medical monitoring and treatment.', '/images/picu.jpg', 'PICU pediatric intensive care unit'],
-                ['CPAP Systems', 'CPAP Systems', 'Respiratory support equipment that helps maintain continuous positive airway pressure.', '/images/cpap-system.jpg', 'CPAP respiratory support system'],
-                ['HFNC', 'HFNC – High-Flow Nasal Cannula', 'A respiratory support system that delivers heated, humidified oxygen at controlled flow rates.', '/images/pediatric-emergency-care.jpg', 'High-flow nasal cannula respiratory support'],
-                ['Phototherapy', 'Phototherapy Units', 'Specialized light-based equipment used for treating neonatal jaundice under medical supervision.', '/images/phototherapy-unit.jpg', 'Neonatal phototherapy unit'],
-                ['Ventilators', 'Neonatal & Pediatric Ventilators', 'Medical respiratory support equipment used for patients who require assisted breathing.', '/images/pediatric-ventilator.jpg', 'Neonatal and pediatric ventilator'],
-                ['Monitoring', 'Multiparameter Monitoring Systems', 'Equipment used to monitor heart rate, oxygen saturation, and other clinical measurements.', '/images/multiparameter-monitor.jpg', 'Multiparameter clinical monitor'],
-                ['Warmers', 'Infant Warmers', 'Specialized equipment designed to help maintain a newborn baby’s body temperature.', '/images/infant-warmer.jpg', 'Newborn infant warmer'],
-              ].map(([key, title, description, image, alt]) => (
+                ['NICU', 'NICU – Neonatal Intensive Care Unit', 'Specialized care and monitoring facilities for newborn babies who require additional medical attention.', '/images/nicu-care.jpg', 'A nurse tending to newborns in a neonatal unit.'],
+                ['PICU', 'PICU – Pediatric Intensive Care Unit', 'Specialized intensive care facilities for children who require close medical monitoring and treatment.', '/images/picu-care.jpg', 'A child receiving care in a hospital bed with an IV.'],
+                ['CPAP Systems', 'CPAP Systems', 'Respiratory support equipment that helps maintain continuous positive airway pressure.', '/images/cpap-newborn.jpg', 'A premature newborn receiving CPAP support in an incubator.'],
+                ['HFNC', 'HFNC – High-Flow Nasal Cannula', 'A respiratory support system that delivers heated, humidified oxygen at controlled flow rates.', '/images/high-flow-nasal-cannula.png', 'Photograph of high-flow nasal cannula equipment.', { photographer: 'BreathDriver', sourceUrl: 'https://commons.wikimedia.org/wiki/File:High_Flow_Nasal_Cannula_Classic.png', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' }],
+                ['Phototherapy', 'Phototherapy Units', 'Specialized light-based equipment used for treating neonatal jaundice under medical supervision.', '/images/neonatal-phototherapy.jpg', 'A newborn receiving phototherapy under blue light.'],
+                ['Ventilators', 'Neonatal & Pediatric Ventilators', 'Medical respiratory support equipment used for patients who require assisted breathing.', '/images/ventilator-equipment.jpg', 'A portable medical ventilator.'],
+                ['Monitoring', 'Multiparameter Monitoring Systems', 'Equipment used to monitor heart rate, oxygen saturation, and other clinical measurements.', '/images/vital-signs-monitor.jpg', 'A hospital monitor displaying vital signs.'],
+                ['Warmers', 'Infant Warmers', 'Specialized equipment designed to help maintain a newborn baby’s body temperature.', '/images/newborn-warming-tray.jpg', 'A father beside a newborn in a hospital warming tray.', { photographer: 'Alan Bruce', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Baby_warming_tray.jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' }],
+              ].map(([key, title, description, image, alt, imageCredit]) => (
                 <article className="care-option-card facility-card" key={key}>
-                  <img src={image} alt={alt} loading="lazy" decoding="async" />
+                  {image && <img src={image} alt={alt} loading="lazy" decoding="async" />}
+                  {imageCredit && (
+                    <small className="image-credit">
+                      Photo by <a href={imageCredit.sourceUrl}>{imageCredit.photographer}</a>, licensed under{' '}
+                      <a href={imageCredit.licenseUrl}>{imageCredit.license}</a>.
+                    </small>
+                  )}
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </article>

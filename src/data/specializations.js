@@ -14,8 +14,8 @@ export const specializations = [
     name: 'Child Care',
     description: 'Care and appointment information for children and families.',
     icon: Baby,
-    image: '/images/child-care-main.png',
-    imageAlt: 'A pediatrician examining a young child during a consultation.',
+    image: '/images/child-care-main.webp',
+    imageAlt: 'A pediatrician weighing a young child during a routine check-up.',
     to: '/child-care',
   },
   {

@@ -1372,6 +1372,12 @@ textarea:focus-visible {
   font-size: 0.89rem;
 }
 
+.image-credit {
+  display: block;
+  margin: -10px 0 12px;
+  color: var(--muted);
+}
+
 .eye-care-points-inner {
   display: grid;
   grid-template-columns: 1.2fr 0.9fr 0.9fr;
@@ -5254,7 +5260,7 @@ textarea:focus-visible {
 
 .child-care-page-image img,
 .child-care-detail-image img {
-  object-fit: contain;
+  object-fit: cover;
   background: var(--white);
 }
 
@@ -5265,7 +5271,7 @@ textarea:focus-visible {
 .child-care-feature-image img {
   height: auto;
   aspect-ratio: 3 / 2;
-  object-fit: contain;
+  object-fit: cover;
   background: var(--white);
 }
 

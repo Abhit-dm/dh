@@ -49,8 +49,8 @@ export default function FamilyHealthCare() {
         eyebrow="Family Health Care"
         title="FAMILY HEALTHCARE"
         description="Specialist services and round-the-clock healthcare support for your family."
-        image="/images/family-healthcare.jpg"
-        imageAlt="A clinician consulting with a family."
+        image="/images/general-medicine.jpg"
+        imageAlt="A physician checking an adult patient’s blood pressure."
       />
       <section className="section family-healthcare-section">
         <div className="container">

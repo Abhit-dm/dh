@@ -10,12 +10,12 @@ export default function DentalCare() {
   const { doctors } = usePublicDoctors('dental-care');
   const cursorMotionHandlers = useDepartmentCursorMotion();
   const routineServices = [
-    ['Routine Dental Check-ups', '/images/dental-checkup.jpg', 'Dentist examining a patient'],
-    ['Pediatric Dentistry', '/images/general-dentistry.webp', 'Gentle pediatric dental care'],
+    ['Routine Dental Check-ups', '/images/routine-dental-checkup.jpg', 'A dentist examining a patient during a routine check-up'],
+    ['Pediatric Dentistry', '/images/pediatric-dentistry.jpg', 'A child receiving dental care'],
     ['Tooth-Colored Fillings', '/images/tooth-filling.jpg', 'Tooth-colored dental filling treatment'],
-    ['Root Canal Treatment (RCT)', '/images/oral-surgery.webp', 'Root canal dental treatment'],
-    ['Crowns & Bridges', '/images/dental-crown.jpg', 'Dental crown and bridge care'],
-    ['Teeth Cleaning & Scaling', '/images/dental-cleaning.jpg', 'Dental scaling and teeth cleaning'],
+    ['Root Canal Treatment (RCT)', '/images/dental-crown.jpg', 'Dental restoration following root canal treatment'],
+    ['Crowns & Bridges', '/images/dental-implant-crown.jpg', 'Dental crown and bridge care'],
+    ['Teeth Cleaning & Scaling', '/images/dental-scaling.jpg', 'A dentist treating a patient during a dental cleaning'],
     ['Gum Disease Treatment', '/images/gum-treatment.jpg', 'Gum disease dental treatment'],
     ['Tooth Extractions', '/images/oral-surgery.webp', 'Dental tooth extraction consultation'],
     ['Wisdom Tooth Management', '/images/wisdom-tooth.jpg', 'Wisdom tooth dental management'],
