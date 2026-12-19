@@ -90,7 +90,7 @@ export default function Home() {
       <section className="hero cinematic-hero">
         <img
           className="hero-image"
-          src="/images/index-about-2.webp"
+          src="/images/dh-hospitals-exterior.jpg"
           alt=""
           fetchpriority="high"
           loading="eager"
@@ -98,9 +98,6 @@ export default function Home() {
         />
         <div className="hero-shade" />
         <div className="container hero-content">
-          <span className="eyebrow eyebrow-light">
-            DH Hospitals
-          </span>
           <h1>{homepage.heroTitle}</h1>
           <p>{homepage.heroDescription}</p>
           <div className="hero-actions">
