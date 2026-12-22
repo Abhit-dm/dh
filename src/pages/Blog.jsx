@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageIntro, SectionHeading } from '../components/PageIntro.jsx';
 import CallToAction from '../components/CallToAction.jsx';
@@ -37,7 +38,23 @@ const careGuides = [
   },
 ];
 
+function formatDate(value) {
+  if (!value) return '';
+  return new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
 export default function Blog() {
+  const [posts, setPosts] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/public/blog-posts')
+      .then((response) => (response.ok ? response.json() : { data: [] }))
+      .then((result) => { if (active) setPosts(result.data ?? []); })
+      .catch(() => { if (active) setPosts([]); });
+    return () => { active = false; };
+  }, []);
+
   return (
     <main>
       <PageIntro
@@ -54,6 +71,35 @@ export default function Blog() {
             title="Explore our care guides."
             description="These summaries reflect service information from the DH Hospitals website; contact the hospital for individual enquiries."
           />
+          {posts.length > 0 && (
+            <>
+              <SectionHeading
+                eyebrow="From our doctors"
+                title="Articles by DH Hospitals doctors."
+              />
+              <div className="blog-grid">
+                {posts.map((post, index) => (
+                  <Reveal key={post.slug} delay={index * 100}>
+                    <article className="blog-card glass-blog-card">
+                      {post.coverImage && (
+                        <Link className="blog-image" to={`/blog/${post.slug}`} aria-label={post.title}>
+                          <img src={post.coverImage} alt="" loading="lazy" decoding="async" />
+                        </Link>
+                      )}
+                      <div className="blog-card-copy">
+                        <span className="blog-category">{post.author?.name ?? 'DH Hospitals'} · {formatDate(post.publishedAt)}</span>
+                        <h2>{post.title}</h2>
+                        <p>{post.excerpt}</p>
+                        <Link className="text-link" to={`/blog/${post.slug}`}>
+                          Read article <ArrowUpRight size={15} aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </>
+          )}
           <div className="blog-grid">
             {careGuides.map((guide, index) => (
               <Reveal key={guide.title} delay={index * 100}>

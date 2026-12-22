@@ -103,6 +103,10 @@ export function authorizeResource(
     return;
   }
 
+  if (user.role === AdminRole.DOCTOR && resource !== 'blog-posts') {
+    throw new ApiError(403, 'PERMISSION_DENIED', 'You do not have permission to do this.');
+  }
+
   if (user.role === AdminRole.EDITOR &&
     !['blog-posts', 'gallery-images'].includes(resource)) {
     throw new ApiError(403, 'PERMISSION_DENIED', 'You do not have permission to do this.');
@@ -214,9 +218,29 @@ export async function getDashboardSummary() {
   );
 }
 
+function isDoctorActor(actor?: AuthenticatedAdmin) {
+  return actor?.role === AdminRole.DOCTOR;
+}
+
+async function assertOwnBlogPost(
+  prisma: ReturnType<typeof getPrisma>,
+  id: string,
+  actor: AuthenticatedAdmin,
+) {
+  const existing = await prisma.blogPost.findUnique({
+    where: { id },
+    select: { authorId: true },
+  });
+  if (!existing) throw new ApiError(404, 'NOT_FOUND', 'Record not found.');
+  if (existing.authorId !== actor.id) {
+    throw new ApiError(403, 'PERMISSION_DENIED', 'You can only change your own blog posts.');
+  }
+}
+
 export async function listAdminResource(
   request: NextRequest,
   resource: string,
+  actor?: AuthenticatedAdmin,
 ) {
   assertEditableResource(resource);
   const prisma = getPrisma();
@@ -296,16 +320,21 @@ export async function listAdminResource(
         prisma.galleryImage.count(),
       ]);
       break;
-    case 'blog-posts':
+    case 'blog-posts': {
+      const where: Prisma.BlogPostWhereInput = isDoctorActor(actor)
+        ? { authorId: actor!.id }
+        : {};
       [data, total] = await prisma.$transaction([
         prisma.blogPost.findMany({
+          where,
           skip,
           take,
           orderBy: { updatedAt: 'desc' },
         }),
-        prisma.blogPost.count(),
+        prisma.blogPost.count({ where }),
       ]);
       break;
+    }
     case 'website-settings':
       [data, total] = await prisma.$transaction([
         prisma.websiteSetting.findMany({
@@ -351,6 +380,7 @@ export async function listAdminResource(
 export async function getAdminResource(
   resource: string,
   id: string,
+  actor?: AuthenticatedAdmin,
 ) {
   assertEditableResource(resource);
   const prisma = getPrisma();
@@ -397,7 +427,9 @@ export async function getAdminResource(
       data = await prisma.galleryImage.findUnique({ where: { id } });
       break;
     case 'blog-posts':
-      data = await prisma.blogPost.findUnique({ where: { id } });
+      data = await prisma.blogPost.findFirst({
+        where: isDoctorActor(actor) ? { id, authorId: actor!.id } : { id },
+      });
       break;
     case 'admin-users':
       data = await prisma.adminUser.findUnique({
@@ -496,11 +528,13 @@ export async function createAdminResource(
     }
     case 'blog-posts': {
       const input = await readJson(request, blogPostSchema);
-      const isPublished = input.isPublished ?? false;
+      // Doctors' posts publish immediately; admins choose.
+      const isPublished = isDoctorActor(actor) ? true : (input.isPublished ?? false);
       data = await prisma.$transaction(async (transaction) => {
         const created = await transaction.blogPost.create({
           data: {
             ...input,
+            authorId: actor.id,
             isPublished,
             publishedAt: isPublished ? input.publishedAt ?? new Date() : null,
           },
@@ -596,6 +630,10 @@ export async function updateAdminResource(
 ) {
   assertEditableResource(resource);
   const prisma = getPrisma();
+
+  if (resource === 'blog-posts' && isDoctorActor(actor)) {
+    await assertOwnBlogPost(prisma, id, actor);
+  }
 
   if (resource === 'appointments') {
     const input = await readJson(request, appointmentUpdateSchema);
@@ -857,6 +895,9 @@ export async function deleteAdminResource(
   if (resource !== 'website-settings' &&
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
     throw new ApiError(400, 'INVALID_ID', 'Record ID must be a UUID.');
+  }
+  if (resource === 'blog-posts' && isDoctorActor(actor)) {
+    await assertOwnBlogPost(getPrisma(), id, actor);
   }
   if (resource === 'admin-users' && id === actor.id) {
     throw new ApiError(400, 'SELF_DELETION_NOT_ALLOWED', 'You cannot delete your own account.');

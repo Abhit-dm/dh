@@ -645,6 +645,7 @@ export default function AdminDashboard() {
             if (active) setDoctors(result.data);
           }
           if (active && sessionUser.role === 'EDITOR') setSection('gallery-images');
+          if (active && sessionUser.role === 'DOCTOR') setSection('blog-posts');
         }
       } catch {
         if (active) {
@@ -696,7 +697,7 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     if (authState !== 'signed-in') return;
-    if (section === 'dashboard') void loadSummary();
+    if (section === 'dashboard' && user?.role !== 'DOCTOR') void loadSummary();
     else if (section !== 'profile') void loadRecords();
   }, [authState, loadRecords, loadSummary, refreshKey, section]);
 
@@ -787,9 +788,10 @@ export default function AdminDashboard() {
   }
 
   const isEditor = user?.role === 'EDITOR';
-  const visibleNavigation = isEditor
-    ? navigation.filter((item) => ['gallery-images', 'blog-posts', 'profile'].includes(item.id))
-    : navigation;
+  const isDoctor = user?.role === 'DOCTOR';
+  let visibleNavigation = navigation;
+  if (isEditor) visibleNavigation = navigation.filter((item) => ['gallery-images', 'blog-posts', 'profile'].includes(item.id));
+  if (isDoctor) visibleNavigation = navigation.filter((item) => ['blog-posts', 'profile'].includes(item.id));
   const columns = genericColumns(section);
   const canCreate = Boolean(createValues[section]);
   const statusOptions = section === 'appointments'

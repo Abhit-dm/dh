@@ -64,6 +64,7 @@ export default function AdminLogin() {
             {!isSubmitting && <ArrowRight size={17} aria-hidden="true" />}
           </button>
         </form>
+        <Link className="admin-back-link" to="/admin/forgot-password">Forgot password?</Link>
         <Link className="admin-back-link" to="/">Return to DH Hospitals</Link>
       </section>
     </main>

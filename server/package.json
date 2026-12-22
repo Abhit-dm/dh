@@ -11,6 +11,8 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
+    "accounts:doctors": "tsx scripts/create-doctor-accounts.ts",
+    "logins:doctors": "tsx scripts/set-doctor-logins.ts",
     "typecheck": "tsc --noEmit",
     "test": "prisma generate && node --import tsx --test src/**/*.test.ts",
     "test:integration": "prisma generate && node --import tsx scripts/sprint-3-workflow-test.ts",

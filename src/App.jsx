@@ -21,6 +21,9 @@ import AdminLogin from './pages/AdminLogin.jsx';
 import DoctorProfile from './pages/DoctorProfile.jsx';
 import Services from './pages/Services.jsx';
 import ServiceDepartment from './pages/ServiceDepartment.jsx';
+import BlogPost from './pages/BlogPost.jsx';
+import AdminForgotPassword from './pages/AdminForgotPassword.jsx';
+import AdminResetPassword from './pages/AdminResetPassword.jsx';
 
 const pageDetails = {
   '/': {
@@ -64,8 +67,12 @@ const pageDetails = {
     description: 'Explore ENT department information and appointment enquiries at DH Hospitals.',
   },
   '/general-surgeries': {
-    title: 'General Surgeries | DH Hospitals',
-    description: 'Explore general surgery department information and appointment enquiries at DH Hospitals.',
+    title: 'General & Laparoscopic Surgeries | DH Hospitals',
+    description: 'Explore general and laparoscopic surgery department information and appointment enquiries at DH Hospitals.',
+  },
+  '/pediatric-surgeries': {
+    title: 'Pediatric Surgeries | DH Hospitals',
+    description: 'Explore pediatric surgery department information and appointment enquiries at DH Hospitals.',
   },
   '/obstetrics-gynecology': {
     title: 'Obstetrics & Gynecology | DH Hospitals',
@@ -289,16 +296,20 @@ export default function App() {
           <Route path="/dental-care" element={<DentalCare />} />
           <Route path="/ent" element={<ServiceDepartment slug="ent" />} />
           <Route path="/general-surgeries" element={<ServiceDepartment slug="general-surgeries" />} />
+          <Route path="/pediatric-surgeries" element={<ServiceDepartment slug="pediatric-surgeries" />} />
           <Route path="/obstetrics-gynecology" element={<ServiceDepartment slug="obstetrics-gynecology" />} />
           <Route path="/general-medicine" element={<ServiceDepartment slug="general-medicine" />} />
           <Route path="/doctors" element={<Doctors />} />
           <Route path="/doctors/:doctorId" element={<DoctorProfile />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/appointment" element={<Appointment />} />
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/forgot-password" element={<AdminForgotPassword />} />
+          <Route path="/admin/reset-password" element={<AdminResetPassword />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </div>

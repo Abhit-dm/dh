@@ -44,8 +44,8 @@ export const GET = withApiErrors(async (request: NextRequest, context) => {
     throw new ApiError(400, 'INVALID_ID', 'Record ID must be a UUID.');
   }
   return id
-    ? getAdminResource(resource, id)
-    : listAdminResource(request, resource);
+    ? getAdminResource(resource, id, user)
+    : listAdminResource(request, resource, user);
 });
 
 export const POST = withApiErrors(async (request: NextRequest, context) => {

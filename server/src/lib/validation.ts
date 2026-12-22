@@ -111,6 +111,19 @@ export const adminLoginSchema = z
   })
   .strict();
 
+export const forgotPasswordSchema = z
+  .object({
+    email: z.email().max(320).transform((value) => value.trim().toLowerCase()),
+  })
+  .strict();
+
+export const resetPasswordSchema = z
+  .object({
+    token: z.string().min(20).max(200),
+    newPassword: z.string().min(16).max(128),
+  })
+  .strict();
+
 export const adminProfileUpdateSchema = z
   .object({
     name: z.string().trim().min(1).max(120).optional(),

@@ -17,6 +17,9 @@ const childCareLinks = [
   { icon: HeartHandshake, title: 'Adolescent Health Services', description: 'Support for adolescent health concerns.', image: '/images/adolescent-health-consultation.jpg', imageAlt: 'Illustrative photo of a teenager discussing health concerns with a doctor.' },
   { icon: Stethoscope, title: 'Pediatric Emergency Care', description: 'Prompt pediatric emergency care.', image: '/images/pediatric-emergency-care.jpg', imageAlt: 'Pediatric emergency-response training using a child-sized mannequin.' },
   { icon: Baby, title: 'Developmental Assessments', description: 'Age-appropriate developmental assessments.', image: '/images/pediatric-developmental-play.jpg', imageAlt: 'Illustrative photo of a baby practicing hand-eye coordination with building blocks.' },
+  // Photo: "Atopic dermatitis child" (Eisfelder), Wikimedia Commons, CC BY-SA 3.0
+  // https://commons.wikimedia.org/wiki/File:Atopic_dermatitis_child.JPG
+  { icon: HeartHandshake, title: 'Pediatric Skin Problems', description: 'Care for skin problems in children.', image: '/images/pediatric-skin-eczema.jpg', imageAlt: 'Red, irritated skin on a child’s arm, a common sign of eczema.' },
 ];
 
 export default function ChildCare() {
@@ -32,8 +35,8 @@ export default function ChildCare() {
           eyebrow="Child Care"
           title="Caring for your child’s health."
           description="Explore child care information and services at DH Hospitals."
-          image="/images/pediatric-consultation.jpg"
-          imageAlt="A pediatrician examining a young child during a consultation."
+          image="/images/child-care-main.webp"
+          imageAlt="A pediatrician caring for a child in a hospital room."
           imageClassName="child-care-page-image"
           imageWidth={1400}
           imageHeight={788}

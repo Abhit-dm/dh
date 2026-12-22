@@ -99,8 +99,10 @@ export const eyeServices = [
   {
     title: 'Glaucoma Screening & Management',
     description: 'Glaucoma screening and management.',
-    image: '/images/glaucoma-tonometry.jpg',
-    imageAlt: 'An Indian patient receiving an eye examination with diagnostic equipment.',
+    // Photo: "Patient and tonometer" by Jason7825, Wikimedia Commons, CC BY-SA 3.0
+    // https://commons.wikimedia.org/wiki/File:Patient_and_tonometer.jpg
+    image: '/images/glaucoma-applanation-tonometry.jpg',
+    imageAlt: 'A patient having eye pressure measured with an applanation tonometer.',
   },
   {
     title: 'Diabetic Retinopathy Screening',
@@ -117,8 +119,10 @@ export const eyeServices = [
   {
     title: 'Pterygium Surgery',
     description: 'Surgical care for pterygium.',
-    image: '/images/laser-procedures.jpg',
-    imageAlt: 'An eye surgeon using an operating microscope.',
+    // Photo: "Pterygium Slitlamp" by José Miguel Varas, MD, Wikimedia Commons, CC BY 3.0
+    // https://commons.wikimedia.org/wiki/File:Pterygium_Slitlamp.jpg
+    image: '/images/pterygium-slit-lamp.jpg',
+    imageAlt: 'A pterygium growing over the eye, seen through a slit lamp.',
   },
   {
     title: 'Dry Eye Evaluation & Treatment',

@@ -19,7 +19,7 @@ import CallToAction from '../components/CallToAction.jsx';
 import usePublicDoctors from '../hooks/usePublicDoctors.js';
 
 const careHighlights = [
-  'One Stop Solutions',
+  'One stop solution for entire family health needs',
   'Nearly 7 Years of Experience',
   'Serving Families',
   '25-Bedded Family Hospital',
@@ -159,6 +159,7 @@ export default function Home() {
               ['15', 'Laboratory Services', '24/7 laboratory testing and diagnostic support.', '/family-healthcare', '/images/laboratory-services.jpg', 'Laboratory testing'],
               ['16', 'Pharmacy', '24/7 pharmacy and medication support.', '/family-healthcare', '/images/pharmacy.jpg', 'Hospital pharmacy'],
               ['17', 'Inpatient Care', 'Comfortable inpatient accommodation and clinical care.', '/family-healthcare', '/images/inpatient-room-care.jpg', 'A patient receiving care in a hospital room'],
+              ['18', 'Pediatric Skin Problems', 'Care for skin problems in children.', '/child-care', '/images/pediatric-skin-eczema.jpg', 'Red, irritated skin on a child’s arm, a common sign of eczema'],
             ].map(([number, title, description, to, image, imageAlt], index) => (
               <Reveal key={title} delay={(index % 6) * 70}>
                 <article className="service-card">
@@ -173,6 +174,27 @@ export default function Home() {
                     <Link className="text-link" to={to}>Explore service <ArrowUpRight size={15} aria-hidden="true" /></Link>
                   </div>
                 </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section doctors-preview">
+        <div className="container">
+          <div className="section-row-heading">
+            <div>
+              <span className="eyebrow">Our doctors</span>
+              <h2>Meet Our Specialists</h2>
+            </div>
+            <Link className="text-link doctors-view-all" to="/doctors">
+              View all doctors <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="doctor-grid">
+            {doctors.map((doctor, index) => (
+              <Reveal key={doctor.name} delay={index * 100}>
+                <DoctorCard doctor={doctor} />
               </Reveal>
             ))}
           </div>
@@ -275,27 +297,6 @@ export default function Home() {
               About our hospital <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </Reveal>
-        </div>
-      </section>
-
-      <section className="section doctors-preview">
-        <div className="container">
-          <div className="section-row-heading">
-            <div>
-              <span className="eyebrow">Our doctors</span>
-              <h2>Meet Our Specialists</h2>
-            </div>
-            <Link className="text-link doctors-view-all" to="/doctors">
-              View all doctors <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="doctor-grid">
-            {doctors.map((doctor, index) => (
-              <Reveal key={doctor.name} delay={index * 100}>
-                <DoctorCard doctor={doctor} />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 

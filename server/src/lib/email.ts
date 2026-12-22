@@ -66,6 +66,45 @@ async function deliver(
   }
 }
 
+export async function sendPasswordResetEmail(to: string, name: string, resetUrl: string) {
+  let config: ReturnType<typeof smtpConfig>;
+  try {
+    config = smtpConfig();
+  } catch (error) {
+    console.error('[email]', {
+      notification: 'password-reset-configuration',
+      errorName: error instanceof Error ? error.name : 'UnknownError',
+    });
+    return;
+  }
+  if (!config) {
+    console.error('[email]', { notification: 'password-reset', errorName: 'SmtpNotConfigured' });
+    return;
+  }
+
+  const transporter = nodemailer.createTransport({
+    host: config.host,
+    port: config.port,
+    secure: config.secure,
+    ...(config.auth ? { auth: config.auth } : {}),
+  });
+  await deliver('password-reset', () =>
+    transporter.sendMail({
+      from: config.from,
+      to,
+      subject: 'Reset your DH Hospitals doctor login password',
+      text: [
+        `Dear ${name},`,
+        '',
+        'We received a request to reset the password for your DH Hospitals doctor login.',
+        `Use this link within 30 minutes to choose a new password: ${resetUrl}`,
+        '',
+        'If you did not request this, you can ignore this email; your password will not change.',
+      ].join('\n'),
+    }),
+  );
+}
+
 export async function sendAppointmentNotifications(appointment: AppointmentEmail) {
   let config: ReturnType<typeof smtpConfig>;
   try {

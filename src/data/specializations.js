@@ -47,12 +47,21 @@ export const specializations = [
   },
   {
     slug: 'general-surgeries',
-    name: 'General Surgeries',
-    description: 'Information and appointment enquiries for general surgery.',
+    name: 'General & Laparoscopic Surgeries',
+    description: 'Information and appointment enquiries for general and laparoscopic surgery.',
     icon: Scissors,
     image: '/images/general-surgery.jpg',
     imageAlt: 'A surgical team working in an operating theatre.',
     to: '/general-surgeries',
+  },
+  {
+    slug: 'pediatric-surgeries',
+    name: 'Pediatric Surgeries',
+    description: 'Surgical consultation and care for children.',
+    icon: Scissors,
+    image: '/images/pediatric-surgery.jpg',
+    imageAlt: 'A pediatric surgical consultation.',
+    to: '/pediatric-surgeries',
   },
   {
     slug: 'obstetrics-gynecology',

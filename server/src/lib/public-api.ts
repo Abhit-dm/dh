@@ -113,6 +113,7 @@ export async function getPublicResource(request: NextRequest, resource: string) 
         ...(slug ? { content: true } : {}),
         coverImage: true,
         publishedAt: true,
+        author: { select: { name: true } },
       },
       take: slug ? 1 : 50,
       orderBy: { publishedAt: 'desc' },

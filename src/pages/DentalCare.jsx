@@ -25,10 +25,10 @@ export default function DentalCare() {
     ['Teeth Whitening', '/images/teeth-whitening.jpg', 'Teeth whitening treatment'],
     ['Smile Designing', '/images/smile-designing.jpg', 'Cosmetic smile design consultation'],
     ['Cosmetic Dentistry', '/images/cosmetic-dentistry.webp', 'Cosmetic dental consultation'],
-    ['Dental Veneers', '/images/dental-veneers.jpg', 'Dental veneer cosmetic treatment'],
+    ['Dental Veneers', '/images/cosmetic-dentistry.png', 'Dental veneer cosmetic treatment'],
     ['Gap Closure Procedures', '/images/gap-closure.jpg', 'Dental gap closure procedure'],
     ['Orthodontic Braces', '/images/orthodontic-treatment.jpg', 'Orthodontic braces'],
-    ['Clear Aligners', '/images/clear-aligners.jpg', 'Transparent dental aligners'],
+    ['Clear Aligners', '/images/invisalign-treatment.jpg', 'Transparent dental aligners'],
     ['Invisalign Treatment', '/images/invisalign-treatment.jpg', 'Invisalign clear aligner treatment'],
   ];
   const implantServices = [

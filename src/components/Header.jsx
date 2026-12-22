@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, LogIn, Mail, Menu, Phone, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import useHospitalSettings from '../hooks/useHospitalSettings.jsx';
 import { specializations } from '../data/specializations.js';
@@ -188,9 +188,14 @@ export default function Header() {
                 ),
               )}
             </div>
-            <Link className="button button-small header-appointment" to="/appointment">
-              Book Appointment <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
+            <div className="header-actions">
+              <Link className="button button-small header-appointment" to="/appointment">
+                Book Appointment <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+              <Link className="header-doctor-login" to="/admin/login" onClick={() => setMenuOpen(false)}>
+                <LogIn size={16} aria-hidden="true" /> Doctor Login
+              </Link>
+            </div>
           </nav>
         </div>
       </header>

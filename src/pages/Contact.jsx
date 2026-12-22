@@ -7,6 +7,8 @@ import ContactMessageForm from '../components/ContactMessageForm.jsx';
 import { getSpecializationSlug } from '../data/specializations.js';
 
 const contactPagePhone = '9908533667';
+const hospitalMapsUrl = 'https://maps.app.goo.gl/fBufK9F4fQeWiZocA';
+const hospitalMapEmbedUrl = 'https://www.google.com/maps?q=16.4716768,80.7249695&output=embed';
 
 export default function Contact() {
   const { contact } = useHospitalSettings();
@@ -35,7 +37,7 @@ export default function Contact() {
                 <p>{contact.address}</p>
                 <a
                   className="text-link"
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`}
+                  href={hospitalMapsUrl}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -107,7 +109,7 @@ export default function Contact() {
           </div>
           <iframe
             title={`Map showing DH Hospitals at ${contact.address}`}
-            src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`}
+            src={hospitalMapEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
