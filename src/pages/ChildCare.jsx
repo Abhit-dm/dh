@@ -35,11 +35,11 @@ export default function ChildCare() {
           eyebrow="Child Care"
           title="Caring for your child’s health."
           description="Explore child care information and services at DH Hospitals."
-          image="/images/child-care-main.webp"
-          imageAlt="A pediatrician caring for a child in a hospital room."
+          image="/images/doctor-with-child-lying-down.jpg"
+          imageAlt="A doctor with a child lying down."
           imageClassName="child-care-page-image"
-          imageWidth={1400}
-          imageHeight={788}
+          imageWidth={612}
+          imageHeight={408}
         />
         <section className="section specialist-section">
           <div className="container specialist-layout">

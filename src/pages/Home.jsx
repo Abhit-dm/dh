@@ -142,7 +142,7 @@ export default function Home() {
           </div>
           <div className="service-grid home-service-grid">
             {[
-              ['01', 'Child Care', 'Newborn, pediatric, vaccination, and developmental care.', '/child-care', '/images/family-healthcare.jpg', 'A male doctor consulting with a parent and child'],
+              ['01', 'Child Care', 'Newborn, pediatric, vaccination, and developmental care.', '/child-care', '/images/doctor-with-toddler.jpg', 'A doctor with a toddler'],
               ['02', 'Eye Care', 'Comprehensive examinations and vision care.', '/eye-care', '/images/vision-screening.webp', 'Eye examination at DH Hospitals'],
               ['03', 'Dental Care', 'Preventive, restorative, cosmetic, and implant dental care.', '/dental-care', '/images/general-dentistry.webp', 'Dental consultation at DH Hospitals'],
               ['04', 'Obstetrics & Gynecology', 'Women’s healthcare consultation and specialist services.', '/family-healthcare', '/images/obstetrics-gynecology.jpg', 'Women’s healthcare consultation'],

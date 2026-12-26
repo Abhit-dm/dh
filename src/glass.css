@@ -372,3 +372,19 @@ body::after {
     right: 8px;
   }
 }
+
+/* Footer logo: the logo is a coloured image, so it sits on a white plate over the dark purple footer. */
+.site-footer .footer-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.site-footer .footer-brand img {
+  width: auto;
+  max-width: 190px;
+  height: 52px;
+}

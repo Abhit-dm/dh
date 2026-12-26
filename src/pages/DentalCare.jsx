@@ -15,7 +15,8 @@ export default function DentalCare() {
     ['Pediatric Dentistry', '/images/pediatric-dentistry.jpg', 'A child receiving dental care'],
     ['Tooth-Colored Fillings', '/images/tooth-filling.jpg', 'Tooth-colored dental filling treatment'],
     ['Root Canal Treatment (RCT)', '/images/dental-crown.jpg', 'Dental restoration following root canal treatment'],
-    ['Crowns & Bridges', '/images/dental-implant-crown.jpg', 'Dental crown and bridge care'],
+    // Photo: "Detached-dental-crown-view-a" by Wikimpan, Wikimedia Commons, CC BY-SA 4.0
+    ['Crowns & Bridges', '/images/dental-crown-detached.jpg', 'A porcelain-metal dental crown'],
     ['Teeth Cleaning & Scaling', '/images/dental-scaling.jpg', 'A dentist treating a patient during a dental cleaning'],
     ['Gum Disease Treatment', '/images/gum-treatment.jpg', 'Gum disease dental treatment'],
     ['Tooth Extractions', '/images/oral-surgery.webp', 'Dental tooth extraction consultation'],
@@ -25,10 +26,12 @@ export default function DentalCare() {
     ['Teeth Whitening', '/images/teeth-whitening.jpg', 'Teeth whitening treatment'],
     ['Smile Designing', '/images/smile-designing.jpg', 'Cosmetic smile design consultation'],
     ['Cosmetic Dentistry', '/images/cosmetic-dentistry.webp', 'Cosmetic dental consultation'],
-    ['Dental Veneers', '/images/cosmetic-dentistry.png', 'Dental veneer cosmetic treatment'],
+    // Photo: "Dental veneer" by Clausgast, Wikimedia Commons, CC BY-SA 3.0
+    ['Dental Veneers', '/images/dental-veneer-porcelain.jpg', 'Two porcelain dental veneers'],
     ['Gap Closure Procedures', '/images/gap-closure.jpg', 'Dental gap closure procedure'],
     ['Orthodontic Braces', '/images/orthodontic-treatment.jpg', 'Orthodontic braces'],
-    ['Clear Aligners', '/images/invisalign-treatment.jpg', 'Transparent dental aligners'],
+    // Photo: "SmileCareClub Aligner" by SmileCareClub, Wikimedia Commons, CC BY-SA 4.0
+    ['Clear Aligners', '/images/clear-aligners-tray.png', 'A transparent dental aligner tray'],
     ['Invisalign Treatment', '/images/invisalign-treatment.jpg', 'Invisalign clear aligner treatment'],
   ];
   const implantServices = [
