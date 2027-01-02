@@ -174,6 +174,17 @@ export default function Header() {
                           {name}
                         </Link>
                       ))}
+                      <Link
+                        to="/optics"
+                        className="nav-link"
+                        aria-current={location.pathname === '/optics' ? 'page' : undefined}
+                        onClick={() => {
+                          setServicesOpen(false);
+                          setMenuOpen(false);
+                        }}
+                      >
+                        DH Optics
+                      </Link>
                     </div>
                   </div>
                 ) : (

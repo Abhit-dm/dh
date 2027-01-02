@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Baby,
   Eye,
+  Glasses,
   Stethoscope,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -143,7 +144,8 @@ export default function Home() {
           <div className="service-grid home-service-grid">
             {[
               ['01', 'Child Care', 'Newborn, pediatric, vaccination, and developmental care.', '/child-care', '/images/doctor-with-toddler.jpg', 'A doctor with a toddler'],
-              ['02', 'Eye Care', 'Comprehensive examinations and vision care.', '/eye-care', '/images/vision-screening.webp', 'Eye examination at DH Hospitals'],
+              // Photo: "Eye testing equipment" by Beendy234, Wikimedia Commons, CC0
+              ['02', 'Eye Care', 'Comprehensive examinations and vision care.', '/eye-care', '/images/eye-testing-equipment.jpg', 'An eye examination room with a slit lamp and exam chair'],
               ['03', 'Dental Care', 'Preventive, restorative, cosmetic, and implant dental care.', '/dental-care', '/images/general-dentistry.webp', 'Dental consultation at DH Hospitals'],
               ['04', 'Obstetrics & Gynecology', 'Women’s healthcare consultation and specialist services.', '/family-healthcare', '/images/obstetrics-gynecology.jpg', 'Women’s healthcare consultation'],
               ['05', 'General Surgery', 'General surgical consultation and inpatient support.', '/family-healthcare', '/images/general-surgery.jpg', 'General surgical environment'],
@@ -215,16 +217,29 @@ export default function Home() {
         icon={Baby}
       />
 
+      {/* Photo: "Eye Exam - Eye Doctor" by Tony Webster, Wikimedia Commons, CC BY 2.0 */}
       <CareFeature
         eyebrow="Eye Care"
         title="Care for clearer vision."
         description="DH Hospitals lists vision screening, cataract surgery, and LASIK, and describes glaucoma surgery, optic nerve treatments, laser procedures, and optics and contact lens consultations."
-        image="/images/cataract-services.webp"
-        imageAlt="An ophthalmology team performing eye surgery."
+        image="/images/eye-exam-phoropter.jpg"
+        imageAlt="An eye examination with a phoropter, an eye-testing instrument."
         to="/eye-care"
         link="Discover Eye Care"
         icon={Eye}
         reverse
+      />
+
+      {/* Photo: "Trial frames" by Boros.i, Wikimedia Commons, CC BY-SA 4.0 */}
+      <CareFeature
+        eyebrow="DH Optics"
+        title="Our integrated optical shop."
+        description="Prescription glasses, optical frames and lenses, sunglasses, vision accessories, and contact lens consultation and fitting."
+        image="/images/optics-trial-frame.jpg"
+        imageAlt="Trial frames used in an optical eye test."
+        to="/optics"
+        link="Visit DH Optics"
+        icon={Glasses}
       />
 
       <section className="section dental-story-section">

@@ -23,8 +23,9 @@ export const specializations = [
     name: 'Eye Care',
     description: 'Eye care information and appointment enquiries.',
     icon: Eye,
-    image: '/images/vision-screening.webp',
-    imageAlt: 'An eye examination during a vision screening.',
+    // Photo: "Eye testing equipment" by Beendy234, Wikimedia Commons, CC0
+    image: '/images/eye-testing-equipment.jpg',
+    imageAlt: 'An eye examination room with a slit lamp and exam chair.',
     to: '/eye-care',
   },
   {

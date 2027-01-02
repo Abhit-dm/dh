@@ -10,6 +10,7 @@ import FamilyHealthCare from './pages/FamilyHealthCare.jsx';
 import Testimonials from './pages/Testimonials.jsx';
 import ChildCare from './pages/ChildCare.jsx';
 import EyeCare from './pages/EyeCare.jsx';
+import Optics from './pages/Optics.jsx';
 import DentalCare from './pages/DentalCare.jsx';
 import Doctors from './pages/Doctors.jsx';
 import Gallery from './pages/Gallery.jsx';
@@ -57,6 +58,10 @@ const pageDetails = {
   '/eye-care': {
     title: 'Eye Care | DH Hospitals',
     description: 'Explore eye care, cataract and glaucoma surgery, LASIK and consultations.',
+  },
+  '/optics': {
+    title: 'DH Optics | DH Hospitals',
+    description: 'Prescription glasses, optical frames and lenses, sunglasses, and contact lens consultation at DH Optics.',
   },
   '/dental-care': {
     title: 'Dental Care | DH Hospitals',
@@ -293,6 +298,7 @@ export default function App() {
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/child-care" element={<ChildCare />} />
           <Route path="/eye-care" element={<EyeCare />} />
+          <Route path="/optics" element={<Optics />} />
           <Route path="/dental-care" element={<DentalCare />} />
           <Route path="/ent" element={<ServiceDepartment slug="ent" />} />
           <Route path="/general-surgeries" element={<ServiceDepartment slug="general-surgeries" />} />

@@ -388,3 +388,11 @@ body::after {
   max-width: 190px;
   height: 52px;
 }
+
+/* DH Optics page: logo shown above the optical services. */
+.optics-logo {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  margin: 0 auto;
+}

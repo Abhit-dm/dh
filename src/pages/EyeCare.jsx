@@ -18,12 +18,13 @@ export default function EyeCare() {
   return (
     <>
       <main className="department-care-page cursor-motion-page" {...cursorMotionHandlers}>
+        {/* Photo: "Close up eye (Unsplash)" by Liam Welch, Wikimedia Commons, CC0 */}
         <PageIntro
           eyebrow="Eye Care"
           title="Eye care for clear, confident vision."
           description="Explore eye-care services described by DH Hospitals."
-          image="/images/lasik-surgery.webp"
-          imageAlt="Laser eye surgery equipment used for vision care."
+          image="/images/eye-closeup-hero.jpg"
+          imageAlt="Close-up of a person's eye."
         />
         <section className="section specialist-section">
           <div className="container specialist-layout">
