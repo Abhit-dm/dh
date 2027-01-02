@@ -389,20 +389,199 @@ body::after {
   height: 52px;
 }
 
-/* DH Optics page: logo shown above the optical services. */
-.optics-logo {
-  display: block;
-  width: min(100%, 340px);
-  height: auto;
-  margin: 0 auto;
+/* DH Optics page: layout and colours follow the approved optics poster. */
+.optics-page {
+  --optics-purple: #501080;
+  --optics-orange: #f07020;
+  --optics-muted: #4a3f5c;
+  color: #2b2236;
+  overflow-x: hidden;
 }
 
-/* DH Optics brand tiles: brand names as text, no third-party logo artwork. */
+.optics-container {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.optics-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border: 2px solid var(--optics-purple);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.optics-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(80, 16, 128, 0.22);
+}
+
+.optics-btn-primary {
+  background: var(--optics-purple);
+  color: #fff;
+}
+
+.optics-btn-outline {
+  background: #fff;
+  color: var(--optics-purple);
+}
+
+/* Hero */
+.optics-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  min-height: 460px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #faf7fd 100%);
+}
+
+.optics-hero-copy {
+  align-self: center;
+  padding: 56px 24px 56px max(24px, calc((100vw - 1200px) / 2 + 24px));
+}
+
+.optics-hero h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.4vw, 4.3rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.optics-line {
+  display: block;
+}
+
+.optics-line-see {
+  color: var(--optics-purple);
+}
+
+.optics-line-look {
+  position: relative;
+  width: fit-content;
+  color: var(--optics-orange);
+}
+
+.optics-line-look::after {
+  content: '';
+  position: absolute;
+  left: 46%;
+  right: 0;
+  bottom: -0.14em;
+  height: 0.09em;
+  border-radius: 999px;
+  background: var(--optics-orange);
+}
+
+.optics-hero-copy p {
+  max-width: 34ch;
+  margin: 26px 0 30px;
+  color: var(--optics-muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.optics-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.optics-hero-photo {
+  position: relative;
+  min-height: 420px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.optics-hero-photo::before {
+  content: '';
+  position: absolute;
+  right: -12%;
+  bottom: -22%;
+  width: 62%;
+  height: 48%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8a4fd0 0%, var(--optics-purple) 100%);
+}
+
+.optics-hero-photo img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  object-position: 60% center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 20%);
+}
+
+/* Section headings with rules either side */
+.optics-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0;
+  color: var(--optics-purple);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.optics-heading::before,
+.optics-heading::after {
+  content: '';
+  flex: 0 1 140px;
+  height: 2px;
+  background: var(--optics-purple);
+  opacity: 0.45;
+}
+
+.optics-heading-sm {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  white-space: nowrap;
+}
+
+.optics-heading-sm::before,
+.optics-heading-sm::after {
+  flex-basis: 28px;
+}
+
+.optics-subheading {
+  margin: 6px 0 0;
+  color: var(--optics-muted);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Frame brands */
+.optics-frames {
+  padding: 40px 0 48px;
+  background: linear-gradient(180deg, #f6f1fb 0%, #ffffff 100%);
+}
+
+.optics-frames-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+/* Brand logo tiles, shared by the frame and lens sections */
 .optics-brand-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  margin: 24px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -411,14 +590,247 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 72px;
-  padding: 16px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 6px 18px rgba(53, 30, 64, 0.08);
-  color: #351e40;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  min-height: 92px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(40, 20, 70, 0.08);
+}
+
+.optics-brand-tile img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 58px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.optics-frames-aside {
   text-align: center;
-  text-transform: uppercase;
+}
+
+.optics-script {
+  margin: 0;
+  color: var(--optics-purple);
+  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.optics-frames-aside img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 16px auto 0;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Lens technology banner */
+.optics-lens {
+  padding: 8px 0 48px;
+  background: #fff;
+}
+
+.optics-lens-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 40px 36px;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 40% 50%, #8fb1e6 0%, #c3d5f1 45%, #e6edfb 100%);
+}
+
+.optics-lens-title {
+  margin: 0;
+  color: var(--optics-purple);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.optics-lens-copy p {
+  margin: 12px 0 22px;
+  color: #2c2a55;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.optics-lens-visual img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 74%);
+          mask-image: radial-gradient(ellipse at center, #000 55%, transparent 74%);
+}
+
+.optics-lens-brands .optics-heading-sm {
+  margin-bottom: 16px;
+}
+
+.optics-lens-brands .optics-brand-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.optics-lens-brands .optics-brand-tile {
+  min-height: 96px;
+}
+
+/* Why choose */
+.optics-why {
+  padding: 52px 0 40px;
+  background: #fff;
+}
+
+.optics-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 36px;
+}
+
+.optics-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 12px;
+  text-align: center;
+}
+
+.optics-feature + .optics-feature {
+  border-left: 1px solid #e6dcf0;
+}
+
+.optics-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #efe6f8;
+  color: var(--optics-purple);
+}
+
+.optics-feature h3 {
+  margin: 18px 0 8px;
+  color: var(--optics-purple);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.optics-feature p {
+  margin: 0;
+  color: var(--optics-muted);
+  line-height: 1.5;
+}
+
+/* Closing banner */
+.optics-cta {
+  padding: 0 0 56px;
+  background: #fff;
+}
+
+.optics-cta-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 36px 40px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #f4eefb 0%, #e7ddf4 100%);
+}
+
+.optics-cta h2 {
+  margin: 0;
+  color: var(--optics-purple);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.optics-cta p {
+  margin: 8px 0 22px;
+  color: var(--optics-muted);
+  font-size: 1.05rem;
+}
+
+.optics-cta img {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+@media (max-width: 960px) {
+  .optics-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .optics-hero-copy {
+    padding: 44px 24px 16px;
+  }
+
+  .optics-hero-photo,
+  .optics-hero-photo img {
+    min-height: 320px;
+  }
+
+  .optics-frames-layout,
+  .optics-lens-banner,
+  .optics-cta-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .optics-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+
+  .optics-feature:nth-child(odd) {
+    border-left: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .optics-container {
+    width: calc(100% - 32px);
+  }
+
+  .optics-brand-grid,
+  .optics-lens-brands .optics-brand-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .optics-features {
+    grid-template-columns: 1fr;
+  }
+
+  .optics-feature {
+    padding: 0 8px;
+  }
+
+  .optics-feature + .optics-feature {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid #e6dcf0;
+    border-left: none;
+  }
+
+  .optics-lens-banner,
+  .optics-cta-banner {
+    padding: 28px 22px;
+  }
+
+  .optics-heading::before,
+  .optics-heading::after {
+    flex-basis: 36px;
+  }
+
+  .optics-btn {
+    justify-content: center;
+  }
 }

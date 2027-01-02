@@ -101,7 +101,7 @@ export function HospitalSettingsProvider({ children }) {
       maintainerUrl: safeExternalUrl(values['branding.maintainerUrl']) || fallbackMaintainerUrl,
       socialLinks: publicSocialLinks(values['social.links']),
       homepage: {
-        heroTitle: settingString(values['homepage.heroTitle'], 'DH Hospitals – Best Treatment at Affordable Pricing'),
+        heroTitle: settingString(values['homepage.heroTitle'], 'DH Hospitals – Best care at Affordable Pricing'),
         heroDescription: settingString(
           values['homepage.heroDescription'],
           "Your Family's Trusted Healthcare Partner in Vijayawada",
@@ -124,7 +124,7 @@ export default function useHospitalSettings() {
     maintainerUrl: fallbackMaintainerUrl,
     socialLinks: verifiedSocialLinks,
     homepage: {
-      heroTitle: 'DH Hospitals – Best Treatment at Affordable Pricing',
+      heroTitle: 'DH Hospitals – Best care at Affordable Pricing',
       heroDescription: "Your Family's Trusted Healthcare Partner in Vijayawada",
     },
   };
