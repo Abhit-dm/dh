@@ -44,3 +44,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# frontend build copied into public/ by scripts/build-site.mjs
+/public/index.html
+/public/assets/
+/public/images/
+/public/robots.txt
+/public/sitemap.xml
+/public/.htaccess
