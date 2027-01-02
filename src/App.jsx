@@ -25,6 +25,7 @@ import ServiceDepartment from './pages/ServiceDepartment.jsx';
 import BlogPost from './pages/BlogPost.jsx';
 import AdminForgotPassword from './pages/AdminForgotPassword.jsx';
 import AdminResetPassword from './pages/AdminResetPassword.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 const pageDetails = {
   '/': {
@@ -119,19 +120,27 @@ const pageDetails = {
   },
 };
 
+const notFoundDetails = {
+  title: 'Page not found | DH Hospitals',
+  description: 'This page is not available on the DH Hospitals website.',
+};
+
 function PageEffects() {
   const location = useLocation();
   const { contact } = useHospitalSettings();
 
   useEffect(() => {
     const pagePath = location.pathname.replace(/\/+$/, '') || '/';
+    const isDynamicPage = pagePath.startsWith('/doctors/') || pagePath.startsWith('/blog/');
+    const isNotFound = !pageDetails[pagePath] && !isDynamicPage;
     const details = pagePath.startsWith('/doctors/')
       ? {
           title: 'Doctor Profile | DH Hospitals',
           description: 'View doctor qualifications and appointment information at DH Hospitals.',
         }
-      : pageDetails[pagePath] || pageDetails['/'];
-    const canonicalUrl = `https://dhhospitals.com${pagePath === '/' ? '/' : pagePath}`;
+      : pageDetails[pagePath] || (isNotFound ? notFoundDetails : pageDetails['/']);
+    const canonicalPath = isNotFound ? '/' : pagePath;
+    const canonicalUrl = `https://dhhospitals.com${canonicalPath}`;
     document.title = details.title;
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute('content', details.description);
@@ -177,7 +186,7 @@ function PageEffects() {
     });
     upsertMeta('meta[name="robots"]', {
       name: 'robots',
-      content: pagePath.startsWith('/admin') ? 'noindex, nofollow' : 'index, follow',
+      content: pagePath.startsWith('/admin') || isNotFound ? 'noindex, nofollow' : 'index, follow',
     });
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
@@ -316,7 +325,7 @@ export default function App() {
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/forgot-password" element={<AdminForgotPassword />} />
           <Route path="/admin/reset-password" element={<AdminResetPassword />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
       {!isAdmin && <Footer />}
