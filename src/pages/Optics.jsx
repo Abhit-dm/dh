@@ -4,6 +4,21 @@ import { PageIntro } from '../components/PageIntro.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import useDepartmentCursorMotion from '../hooks/useDepartmentCursorMotion.js';
 
+const frameBrands = [
+  'Zoemiller',
+  'Titan',
+  'IDEE',
+  'IFUS',
+  'image',
+  'Opium',
+  'Hashtag',
+  'Royal Enfield',
+  'Police',
+  'Skyla',
+];
+
+const lensBrands = ['Zeiss', 'Crizal', 'Nikon', 'Neyon'];
+
 export default function Optics() {
   const cursorMotionHandlers = useDepartmentCursorMotion();
   return (
@@ -52,6 +67,28 @@ export default function Optics() {
               <h3>Contact Lens Care</h3>
               <p>Contact Lens Consultation &amp; Fitting</p>
             </div>
+          </div>
+        </section>
+        <section className="section">
+          <div className="container">
+            <span className="eyebrow">Frame brands</span>
+            <h2>Our frame brands.</h2>
+            <ul className="optics-brand-grid" aria-label="Frame brands">
+              {frameBrands.map((brand) => (
+                <li className="optics-brand-tile" key={brand}>{brand}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        <section className="section">
+          <div className="container">
+            <span className="eyebrow">Lens brands</span>
+            <h2>Our lens brands.</h2>
+            <ul className="optics-brand-grid" aria-label="Lens brands">
+              {lensBrands.map((brand) => (
+                <li className="optics-brand-tile" key={brand}>{brand}</li>
+              ))}
+            </ul>
           </div>
         </section>
         <section className="section">
