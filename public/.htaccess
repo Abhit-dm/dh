@@ -1,0 +1,11 @@
+# Send deep links (for example /about or /optics) to the app's index.html so
+# React Router can render them. Real files and folders are served as-is, and
+# /api requests are not rewritten.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ /index.html [L]
+</IfModule>
